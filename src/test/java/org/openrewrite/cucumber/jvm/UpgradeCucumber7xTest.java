@@ -213,14 +213,11 @@ class UpgradeCucumber7xTest implements RewriteTest {
                   </dependencies>
               </project>
               """,
-            spec -> spec.after(actual -> {
-                assertThat(actual)
-                  .doesNotContain("cucumber-jvm-deps")
-                  .doesNotContain("info.cukes")
-                  .containsOnlyOnce("<artifactId>cucumber-java</artifactId>")
-                  .containsPattern("<groupId>io\\.cucumber</groupId>\\s+<artifactId>cucumber-java</artifactId>\\s+<version>7\\.\\d+\\.\\d+</version>");
-                return actual;
-            })
+            spec -> spec.after(actual -> assertThat(actual)
+                        .doesNotContain("cucumber-jvm-deps")
+                        .doesNotContain("info.cukes")
+                        .containsOnlyOnce("<artifactId>cucumber-java</artifactId>")
+                        .containsPattern("<groupId>io\\.cucumber</groupId>\\s+<artifactId>cucumber-java</artifactId>\\s+<version>7\\.\\d+\\.\\d+</version>").actual())
           )
         );
     }
@@ -250,13 +247,10 @@ class UpgradeCucumber7xTest implements RewriteTest {
                   </dependencies>
               </project>
               """,
-            spec -> spec.after(actual -> {
-                assertThat(actual)
-                  .doesNotContain("cucumber-jvm-deps")
-                  .doesNotContain("info.cukes")
-                  .containsOnlyOnce("<artifactId>cucumber-java</artifactId>");
-                return actual;
-            })
+            spec -> spec.after(actual -> assertThat(actual)
+                        .doesNotContain("cucumber-jvm-deps")
+                        .doesNotContain("info.cukes")
+                        .containsOnlyOnce("<artifactId>cucumber-java</artifactId>").actual())
           )
         );
     }
@@ -280,13 +274,10 @@ class UpgradeCucumber7xTest implements RewriteTest {
                   </dependencies>
               </project>
               """,
-            spec -> spec.after(actual -> {
-                assertThat(actual)
-                  .doesNotContain("cucumber-jvm-deps")
-                  .doesNotContain("info.cukes")
-                  .containsPattern("<groupId>io\\.cucumber</groupId>\\s+<artifactId>cucumber-java</artifactId>\\s+<version>7\\.\\d+\\.\\d+</version>");
-                return actual;
-            })
+            spec -> spec.after(actual -> assertThat(actual)
+                        .doesNotContain("cucumber-jvm-deps")
+                        .doesNotContain("info.cukes")
+                        .containsPattern("<groupId>io\\.cucumber</groupId>\\s+<artifactId>cucumber-java</artifactId>\\s+<version>7\\.\\d+\\.\\d+</version>").actual())
           )
         );
     }
@@ -317,13 +308,10 @@ class UpgradeCucumber7xTest implements RewriteTest {
                   </dependencyManagement>
               </project>
               """,
-            spec -> spec.after(actual -> {
-                assertThat(actual)
-                  .doesNotContain("cucumber-jvm-deps")
-                  .doesNotContain("info.cukes")
-                  .containsOnlyOnce("<artifactId>cucumber-java</artifactId>");
-                return actual;
-            })
+            spec -> spec.after(actual -> assertThat(actual)
+                        .doesNotContain("cucumber-jvm-deps")
+                        .doesNotContain("info.cukes")
+                        .containsOnlyOnce("<artifactId>cucumber-java</artifactId>").actual())
           )
         );
     }

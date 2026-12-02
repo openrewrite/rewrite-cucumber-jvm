@@ -17,6 +17,8 @@ package org.openrewrite.cucumber.jvm;
 
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
+import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -28,8 +30,6 @@ import org.openrewrite.style.NamedStyles;
 import org.openrewrite.test.RecipeSpec;
 import org.openrewrite.test.RewriteTest;
 
-import static java.util.Collections.emptySet;
-import static java.util.Collections.singletonList;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.openrewrite.Tree.randomId;
 import static org.openrewrite.java.Assertions.*;
@@ -418,15 +418,18 @@ class CucumberToJunitPlatformSuiteTest implements RewriteTest {
             .recipeFromResources("org.openrewrite.cucumber.jvm.UpgradeCucumber7x")
             .parser(JavaParser.fromJavaVersion()
               // Whether five imports fold into a star otherwise depends on whether the pom change has marked the classpath stale yet
-              .styles(singletonList(new NamedStyles(randomId(), "NoStarImports", "No star imports", null, emptySet(),
-                singletonList(ImportLayoutStyle.builder()
+              .styles(List.of(new NamedStyles(randomId(), "NoStarImports", "No star imports", null, Set.of(),
+                List.of(ImportLayoutStyle.builder()
                   .classCountToUseStarImport(999)
                   .nameCountToUseStarImport(999)
                   .importAllOthers()
                   .blankLine()
                   .importStaticAllOthers()
                   .build()))))
-              .classpathFromResources(new InMemoryExecutionContext(), "junit-4", "cucumber-junit-4.8.1", "cucumber-core-4.8.1")),
+              .classpathFromResources(new InMemoryExecutionContext(),
+                "junit-4",
+                "cucumber-junit-4.8.1",
+                "cucumber-core-4.8.1")),
           mavenProject("app",
             srcTestJava(
               //language=java
@@ -542,7 +545,10 @@ class CucumberToJunitPlatformSuiteTest implements RewriteTest {
           spec -> spec
             .recipeFromResources("org.openrewrite.cucumber.jvm.UpgradeCucumber7x")
             .parser(JavaParser.fromJavaVersion()
-              .classpathFromResources(new InMemoryExecutionContext(), "junit-4", "cucumber-junit-4.8.1", "cucumber-core-4.8.1")),
+              .classpathFromResources(new InMemoryExecutionContext(),
+                "junit-4",
+                "cucumber-junit-4.8.1",
+                "cucumber-core-4.8.1")),
           mavenProject("app",
             srcTestJava(
               //language=java
