@@ -22,6 +22,7 @@ import java.text.RuleBasedCollator;
 import java.time.Duration;
 import java.util.Comparator;
 
+import org.openrewrite.Cursor;
 import org.openrewrite.ExecutionContext;
 import org.openrewrite.Preconditions;
 import org.openrewrite.Recipe;
@@ -32,6 +33,7 @@ import org.openrewrite.java.JavaIsoVisitor;
 import org.openrewrite.java.JavaParser;
 import org.openrewrite.java.JavaTemplate;
 import org.openrewrite.java.search.UsesType;
+import org.openrewrite.java.service.AnnotationService;
 import org.openrewrite.java.tree.J;
 import org.openrewrite.java.tree.J.ClassDeclaration;
 import org.openrewrite.java.tree.JavaCoordinates;
@@ -67,7 +69,7 @@ public class CucumberAnnotationToSuite extends Recipe {
                     @SneakyThrows
                     public ClassDeclaration visitClassDeclaration(ClassDeclaration cd, ExecutionContext ctx) {
                         ClassDeclaration classDecl = super.visitClassDeclaration(cd, ctx);
-                        if (classDecl.getAllAnnotations().stream().noneMatch(CUCUMBER_ANNOTATION_MATCHER::matches)) {
+                        if (service(AnnotationService.class).getAllAnnotations(new Cursor(getCursor().getParentOrThrow(), classDecl)).stream().noneMatch(CUCUMBER_ANNOTATION_MATCHER::matches)) {
                             return classDecl;
                         }
 
