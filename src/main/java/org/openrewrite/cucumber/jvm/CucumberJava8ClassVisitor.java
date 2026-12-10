@@ -21,12 +21,14 @@ import org.jspecify.annotations.Nullable;
 import java.util.*;
 import java.util.concurrent.atomic.AtomicBoolean;
 
+import org.openrewrite.Cursor;
 import org.openrewrite.ExecutionContext;
 import org.openrewrite.internal.ListUtils;
 import org.openrewrite.java.JavaIsoVisitor;
 import org.openrewrite.java.JavaParser;
 import org.openrewrite.java.JavaTemplate;
 import org.openrewrite.java.JavaVisitor;
+import org.openrewrite.java.service.AnnotationService;
 import org.openrewrite.java.tree.*;
 import org.openrewrite.java.tree.J;
 import org.openrewrite.marker.SearchResult;
@@ -112,7 +114,7 @@ class CucumberJava8ClassVisitor extends JavaIsoVisitor<ExecutionContext> {
                         JavaParser.fromJavaVersion()
                                 .classpathFromResources(ctx, "cucumber-java-7", "cucumber-java8-7", "datatable"))
                 .imports(replacementImports.toArray(new String[0]))
-                .build().apply(getCursor(), coordinatesForNewMethod(classDeclaration.getBody()), templateParameters);
+                .build().apply(getCursor(), coordinatesForNewMethod(classDeclaration), templateParameters);
         return retainGlueDeclarationState(retypeNewMethod(classDeclaration, applied).withImplements(retained), ctx);
     }
 
@@ -407,7 +409,7 @@ class CucumberJava8ClassVisitor extends JavaIsoVisitor<ExecutionContext> {
     /**
      * @return the names the migrated methods use without declaring, which is what a hoisted lambda body closed over
      */
-    private static Set<String> namesUsedByMigratedMethods(J.ClassDeclaration classDeclaration,
+    private Set<String> namesUsedByMigratedMethods(J.ClassDeclaration classDeclaration,
             J.MethodDeclaration glueDeclaration) {
         Set<String> used = new HashSet<>();
         for (Statement statement : classDeclaration.getBody().getStatements()) {
@@ -415,7 +417,7 @@ class CucumberJava8ClassVisitor extends JavaIsoVisitor<ExecutionContext> {
                 continue;
             }
             J.MethodDeclaration method = (J.MethodDeclaration) statement;
-            if (method.getId().equals(glueDeclaration.getId()) || !isCucumberAnnotated(method)) {
+            if (method.getId().equals(glueDeclaration.getId()) || !isCucumberAnnotated(classDeclaration, method)) {
                 continue;
             }
             Set<String> referenced = referencedNames(method);
@@ -589,12 +591,13 @@ class CucumberJava8ClassVisitor extends JavaIsoVisitor<ExecutionContext> {
      * Place new methods after the last cucumber annotated method, or after the
      * constructor, or at end of class.
      */
-    private static JavaCoordinates coordinatesForNewMethod(J.Block body) {
+    private JavaCoordinates coordinatesForNewMethod(J.ClassDeclaration classDeclaration) {
+        J.Block body = classDeclaration.getBody();
         // After last cucumber annotated method
         return body.getStatements().stream()
                 .filter(J.MethodDeclaration.class::isInstance)
                 .map(J.MethodDeclaration.class::cast)
-                .filter(CucumberJava8ClassVisitor::isCucumberAnnotated)
+                .filter(method -> isCucumberAnnotated(classDeclaration, method))
                 .map(method -> method.getCoordinates().after())
                 .reduce((a, b) -> b)
                 // After last constructor
@@ -608,8 +611,10 @@ class CucumberJava8ClassVisitor extends JavaIsoVisitor<ExecutionContext> {
                         .orElseGet(() -> body.getCoordinates().lastStatement()));
     }
 
-    private static boolean isCucumberAnnotated(J.MethodDeclaration method) {
-        return method.getAllAnnotations().stream()
+    // Only while the cursor is on the class declaration being visited
+    private boolean isCucumberAnnotated(J.ClassDeclaration classDeclaration, J.MethodDeclaration method) {
+        Cursor body = new Cursor(new Cursor(getCursor().getParentOrThrow(), classDeclaration), classDeclaration.getBody());
+        return service(AnnotationService.class).getAllAnnotations(new Cursor(body, method)).stream()
                 .map(annotation -> TypeUtils.asFullyQualified(annotation.getAnnotationType().getType()))
                 .anyMatch(type -> type != null && type.getPackageName().startsWith(IO_CUCUMBER_JAVA));
     }
