@@ -38,6 +38,7 @@ import org.openrewrite.java.tree.Expression;
 import org.openrewrite.java.tree.J;
 import org.openrewrite.java.tree.JavaType;
 import org.openrewrite.java.tree.TypeUtils;
+import org.openrewrite.maven.MavenExecutionContextView;
 import org.openrewrite.maven.tree.MavenResolutionResult;
 import org.openrewrite.properties.PropertiesVisitor;
 import org.openrewrite.properties.tree.Properties;
@@ -163,7 +164,7 @@ public class AddJacksonForCucumberPlugins extends ScanningRecipe<AddJacksonForCu
                 }
                 SourceFile sourceFile = (SourceFile) tree;
                 Optional<JavaProject> project = sourceFile.getMarkers().findFirst(JavaProject.class);
-                if (!project.isPresent() || usesJackson3(sourceFile)) {
+                if (!project.isPresent() || usesJackson3(sourceFile, ctx)) {
                     return tree;
                 }
                 List<Delegate> delegates;
@@ -183,8 +184,8 @@ public class AddJacksonForCucumberPlugins extends ScanningRecipe<AddJacksonForCu
         };
     }
 
-    private static boolean usesJackson3(SourceFile buildFile) {
-        Optional<MavenResolutionResult> maven = buildFile.getMarkers().findFirst(MavenResolutionResult.class);
+    private static boolean usesJackson3(SourceFile buildFile, ExecutionContext ctx) {
+        Optional<MavenResolutionResult> maven = MavenExecutionContextView.view(ctx).getResolutionResult(buildFile);
         if (maven.isPresent()) {
             return !maven.get().findDependencies("tools.jackson.core", "jackson-databind", null).isEmpty();
         }
