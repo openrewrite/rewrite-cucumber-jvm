@@ -93,42 +93,42 @@ class CucumberJava8ToCucumberJavaTest implements RewriteTest {
               }""",
                   """
                           package com.example.app;
-                          
+
                           import io.cucumber.java.After;
                           import io.cucumber.java.Before;
                           import io.cucumber.java.Scenario;
                           import io.cucumber.java.Status;
                           import io.cucumber.java.en.Then;
                           import io.cucumber.java.en.When;
-                          
+
                           import static org.junit.jupiter.api.Assertions.assertEquals;
-                          
+
                           public class CucumberJava8Definitions {
-                          
+
                               private int a;
-                          
+
                               @Before
                               public void before() {
                                   a = 0;
                               }
-                          
+
                               @After
                               public void after(Scenario scn) {
                                   if (scn.getStatus() == Status.FAILED) {
                                       scn.log("failed");
                                   }
                               }
-                          
+
                               @When("I add {int}")
                               public void i_add_int(Integer b) {
                                   a += b;
                               }
-                          
+
                               @Then("I expect {int}")
                               public void i_expect_int(Integer c) {
                                   assertEquals(c, a);
                               }
-                          
+
                           }
                           """
           ));
@@ -1091,11 +1091,11 @@ class CucumberJava8ToCucumberJavaTest implements RewriteTest {
                   }""",
                       """
                               package com.example.app;
-                              
+
                               import io.cucumber.java.en.Given;
-                              
+
                               public class CalculatorStepDefinitions {
-                              
+
                                   @Given("{int} plus {int}")
                                   public void int_plus_int(Integer a, Integer b) {
                                       Integer.sum(a, b);
