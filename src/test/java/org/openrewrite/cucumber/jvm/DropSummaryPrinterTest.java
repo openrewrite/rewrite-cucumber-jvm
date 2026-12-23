@@ -50,9 +50,9 @@ class DropSummaryPrinterTest implements RewriteTest {
               }""",
                   """
                           package com.example.app;
-                          
+
                           import io.cucumber.plugin.Plugin;
-                          
+
                           public class CucumberJava8Definitions implements Plugin {
                           }
                           """
