@@ -211,8 +211,7 @@ public class CucumberOptionsPropertyToIndividualProperties extends Recipe {
 
     /**
      * @return the `cucumber.options` value, or `null` if it can not be written back unchanged, as
-     * {@link Xml.Tag#getValue()} skips markup that is not character data, and drops the whitespace
-     * that surrounds an escaped character.
+     * {@link Xml.Tag#getValue()} skips markup that is not character data.
      */
     private static @Nullable String optionsValue(Xml.Tag options) {
         List<? extends Content> content = options.getContent();
