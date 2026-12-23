@@ -359,7 +359,7 @@ class CucumberOptionsPropertyToIndividualPropertiesTest implements RewriteTest {
     }
 
     @Test
-    void leaveWhitespaceAroundEscapedCharactersAlone() {
+    void keepWhitespaceAroundEscapedCharacters() {
         rewriteRun(
           pomXml(
             """
@@ -396,8 +396,7 @@ class CucumberOptionsPropertyToIndividualPropertiesTest implements RewriteTest {
                               <artifactId>maven-surefire-plugin</artifactId>
                               <configuration>
                                   <systemPropertyVariables>
-                                      <!-- TODO Cucumber-JVM 6.0.0 no longer reads cucumber.options; migrate to the individual cucumber.* properties by hand -->
-                                      <cucumber.options>--name 'first &amp; second'</cucumber.options>
+                                      <cucumber.filter.name>first &amp; second</cucumber.filter.name>
                                   </systemPropertyVariables>
                               </configuration>
                           </plugin>
