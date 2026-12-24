@@ -33,8 +33,8 @@ class MigrateRuntimeOptionsBuilderTest implements RewriteTest {
     public void defaults(RecipeSpec spec) {
         // Both methods are gone from every 7.x release, so the types come from the last release that had them
         spec.recipeFromResources("org.openrewrite.cucumber.jvm.MigrateRuntimeOptionsBuilder")
-          .parser(JavaParser.fromJavaVersion()
-            .classpathFromResources(new InMemoryExecutionContext(), "cucumber-core-6.11.0"));
+                .parser(JavaParser.fromJavaVersion()
+                        .classpathFromResources(new InMemoryExecutionContext(), "cucumber-core-6.11.0"));
     }
 
     @DocumentExample
@@ -42,98 +42,98 @@ class MigrateRuntimeOptionsBuilderTest implements RewriteTest {
     void migrateDefaultsInBuilderChain() {
         // language=java
         rewriteRun(java(
-          """
-            package com.example.app;
+                """
+                        package com.example.app;
 
-            import io.cucumber.core.options.CommandlineOptionsParser;
-            import io.cucumber.core.options.RuntimeOptions;
+                        import io.cucumber.core.options.CommandlineOptionsParser;
+                        import io.cucumber.core.options.RuntimeOptions;
 
-            class CucumberRunner {
-                RuntimeOptions parse(String[] argv) {
-                    return new CommandlineOptionsParser(System.out)
-                            .parse(argv)
-                            .addDefaultGlueIfAbsent()
-                            .addDefaultFeaturePathIfAbsent()
-                            .addDefaultFormatterIfAbsent()
-                            .addDefaultSummaryPrinterIfAbsent()
-                            .enablePublishPlugin()
-                            .build();
-                }
-            }
-            """,
-          """
-            package com.example.app;
+                        class CucumberRunner {
+                            RuntimeOptions parse(String[] argv) {
+                                return new CommandlineOptionsParser(System.out)
+                                        .parse(argv)
+                                        .addDefaultGlueIfAbsent()
+                                        .addDefaultFeaturePathIfAbsent()
+                                        .addDefaultFormatterIfAbsent()
+                                        .addDefaultSummaryPrinterIfAbsent()
+                                        .enablePublishPlugin()
+                                        .build();
+                            }
+                        }
+                        """,
+                """
+                        package com.example.app;
 
-            import io.cucumber.core.options.CommandlineOptionsParser;
-            import io.cucumber.core.options.RuntimeOptions;
+                        import io.cucumber.core.options.CommandlineOptionsParser;
+                        import io.cucumber.core.options.RuntimeOptions;
 
-            class CucumberRunner {
-                RuntimeOptions parse(String[] argv) {
-                    return new CommandlineOptionsParser(System.out)
-                            .parse(argv)
-                            .addDefaultGlueIfAbsent()
-                            .addDefaultFeaturePathIfAbsent()
-                            .addDefaultSummaryPrinterIfNotDisabled()
-                            .enablePublishPlugin()
-                            .build();
-                }
-            }
-            """));
+                        class CucumberRunner {
+                            RuntimeOptions parse(String[] argv) {
+                                return new CommandlineOptionsParser(System.out)
+                                        .parse(argv)
+                                        .addDefaultGlueIfAbsent()
+                                        .addDefaultFeaturePathIfAbsent()
+                                        .addDefaultSummaryPrinterIfNotDisabled()
+                                        .enablePublishPlugin()
+                                        .build();
+                            }
+                        }
+                        """));
     }
 
     @Test
     void migrateDefaultsCalledAsStatements() {
         // language=java
         rewriteRun(java(
-          """
-            package com.example.app;
+                """
+                        package com.example.app;
 
-            import io.cucumber.core.options.RuntimeOptions;
-            import io.cucumber.core.options.RuntimeOptionsBuilder;
+                        import io.cucumber.core.options.RuntimeOptions;
+                        import io.cucumber.core.options.RuntimeOptionsBuilder;
 
-            class CucumberRunner {
-                RuntimeOptions build() {
-                    RuntimeOptionsBuilder builder = new RuntimeOptionsBuilder();
-                    builder.addDefaultFormatterIfAbsent();
-                    builder.addDefaultSummaryPrinterIfAbsent();
-                    return builder.build();
-                }
-            }
-            """,
-          """
-            package com.example.app;
+                        class CucumberRunner {
+                            RuntimeOptions build() {
+                                RuntimeOptionsBuilder builder = new RuntimeOptionsBuilder();
+                                builder.addDefaultFormatterIfAbsent();
+                                builder.addDefaultSummaryPrinterIfAbsent();
+                                return builder.build();
+                            }
+                        }
+                        """,
+                """
+                        package com.example.app;
 
-            import io.cucumber.core.options.RuntimeOptions;
-            import io.cucumber.core.options.RuntimeOptionsBuilder;
+                        import io.cucumber.core.options.RuntimeOptions;
+                        import io.cucumber.core.options.RuntimeOptionsBuilder;
 
-            class CucumberRunner {
-                RuntimeOptions build() {
-                    RuntimeOptionsBuilder builder = new RuntimeOptionsBuilder();
-                    builder.addDefaultSummaryPrinterIfNotDisabled();
-                    return builder.build();
-                }
-            }
-            """));
+                        class CucumberRunner {
+                            RuntimeOptions build() {
+                                RuntimeOptionsBuilder builder = new RuntimeOptionsBuilder();
+                                builder.addDefaultSummaryPrinterIfNotDisabled();
+                                return builder.build();
+                            }
+                        }
+                        """));
     }
 
     @Test
     void retainUnrelatedBuilderCalls() {
         // language=java
         rewriteRun(java(
-          """
-            package com.example.app;
+                """
+                        package com.example.app;
 
-            import io.cucumber.core.options.RuntimeOptions;
-            import io.cucumber.core.options.RuntimeOptionsBuilder;
+                        import io.cucumber.core.options.RuntimeOptions;
+                        import io.cucumber.core.options.RuntimeOptionsBuilder;
 
-            class CucumberRunner {
-                RuntimeOptions build() {
-                    return new RuntimeOptionsBuilder()
-                            .addDefaultGlueIfAbsent()
-                            .addDefaultFeaturePathIfAbsent()
-                            .build();
-                }
-            }
-            """));
+                        class CucumberRunner {
+                            RuntimeOptions build() {
+                                return new RuntimeOptionsBuilder()
+                                        .addDefaultGlueIfAbsent()
+                                        .addDefaultFeaturePathIfAbsent()
+                                        .build();
+                            }
+                        }
+                        """));
     }
 }

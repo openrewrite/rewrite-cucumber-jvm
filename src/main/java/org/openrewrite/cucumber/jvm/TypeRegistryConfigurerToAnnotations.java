@@ -195,8 +195,8 @@ public class TypeRegistryConfigurerToAnnotations extends Recipe {
                      * keeps a `TypeRegistryConfigurer` that no longer exists on the version being upgraded to.
                      */
                     private J.ClassDeclaration flagForManualMigration(J.ClassDeclaration c,
-                                                                      J.MethodDeclaration configureTypeRegistry,
-                                                                      Statement unconvertible) {
+                            J.MethodDeclaration configureTypeRegistry,
+                            Statement unconvertible) {
                         J.Block configureTypeRegistryBody = configureTypeRegistry.getBody();
                         if (configureTypeRegistryBody == null) {
                             return c;
@@ -255,7 +255,7 @@ public class TypeRegistryConfigurerToAnnotations extends Recipe {
                      * template is parsed without the type it refers to on the classpath.
                      */
                     private J.MethodDeclaration expandMemberReference(J.MethodDeclaration method,
-                                                                     J.MemberReference reference, MemberReferences.Kind kind) {
+                            J.MemberReference reference, MemberReferences.Kind kind) {
                         List<Expression> arguments = new ArrayList<>();
                         for (Statement parameter : method.getParameters()) {
                             if (parameter instanceof J.VariableDeclarations) {
@@ -383,7 +383,7 @@ public class TypeRegistryConfigurerToAnnotations extends Recipe {
                     }
 
                     private @Nullable GlueMethod defaultTransformer(String annotation, Expression transformer,
-                                                                    Set<String> methodNames, String... attributes) {
+                            Set<String> methodNames, String... attributes) {
                         String methodName = uniqueMethodName(decapitalize(annotation), methodNames);
                         String suffix = attributes.length == 0 ? "" : "(" + String.join(", ", attributes) + ")";
                         return glueMethod("@" + annotation + suffix, IO_CUCUMBER_JAVA + annotation, null, methodName,
@@ -391,8 +391,8 @@ public class TypeRegistryConfigurerToAnnotations extends Recipe {
                     }
 
                     private @Nullable GlueMethod glueMethod(String annotation, String annotationImport,
-                                                            @Nullable TypeTree returnTypeTree, String methodName,
-                                                            Expression transformer) {
+                            @Nullable TypeTree returnTypeTree, String methodName,
+                            Expression transformer) {
                         JavaType castInterface = null;
                         if (transformer instanceof J.TypeCast) {
                             castInterface = ((J.TypeCast) transformer).getClazz().getTree().getType();
@@ -468,8 +468,8 @@ public class TypeRegistryConfigurerToAnnotations extends Recipe {
                      *                              beyond them
                      */
                     private @Nullable List<String> parameters(List<? extends J> declaredParameters,
-                                                              @Nullable List<String> transformerParameters,
-                                                              @Nullable J body) {
+                            @Nullable List<String> transformerParameters,
+                            @Nullable J body) {
                         List<String> parameters = new ArrayList<>();
                         for (int i = 0; i < declaredParameters.size(); i++) {
                             J parameter = declaredParameters.get(i);

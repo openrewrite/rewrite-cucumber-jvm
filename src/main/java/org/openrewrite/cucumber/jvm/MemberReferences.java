@@ -115,7 +115,7 @@ class MemberReferences {
      * that method now declares
      */
     static Expression body(J.MemberReference reference, Kind kind, List<String> parameterNames,
-                           List<? extends JavaType> parameterTypes) {
+            List<? extends JavaType> parameterTypes) {
         List<Expression> arguments = new ArrayList<>();
         for (int i = 0; i < parameterNames.size(); i++) {
             arguments.add(new J.Identifier(randomId(), Space.EMPTY, Markers.EMPTY, emptyList(),

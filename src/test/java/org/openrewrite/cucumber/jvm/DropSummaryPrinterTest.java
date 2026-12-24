@@ -32,55 +32,55 @@ class DropSummaryPrinterTest implements RewriteTest {
     @Override
     public void defaults(RecipeSpec spec) {
         spec.recipe(new DropSummaryPrinter())
-          .parser(JavaParser.fromJavaVersion().classpathFromResources(new InMemoryExecutionContext(), "cucumber-plugin"));
+                .parser(JavaParser.fromJavaVersion().classpathFromResources(new InMemoryExecutionContext(), "cucumber-plugin"));
     }
 
     @DocumentExample
     @Test
     void replaceSummaryPrinterWithPlugin() {
         rewriteRun(
-          // language=java
-          java(
-            """
-              package com.example.app;
+                // language=java
+                java(
+                        """
+                                package com.example.app;
 
-              import io.cucumber.plugin.SummaryPrinter;
+                                import io.cucumber.plugin.SummaryPrinter;
 
-              public class CucumberJava8Definitions implements SummaryPrinter {
-              }""",
-                  """
-                          package com.example.app;
+                                public class CucumberJava8Definitions implements SummaryPrinter {
+                                }""",
+                        """
+                                package com.example.app;
 
-                          import io.cucumber.plugin.Plugin;
+                                import io.cucumber.plugin.Plugin;
 
-                          public class CucumberJava8Definitions implements Plugin {
-                          }
-                          """
-          ));
+                                public class CucumberJava8Definitions implements Plugin {
+                                }
+                                """
+                ));
     }
 
     @Test
     void dontDuplicatePlugin() {
         rewriteRun(
-          // language=java
-          java(
-            """
-              package com.example.app;
+                // language=java
+                java(
+                        """
+                                package com.example.app;
 
-              import io.cucumber.plugin.Plugin;
-              import io.cucumber.plugin.SummaryPrinter;
+                                import io.cucumber.plugin.Plugin;
+                                import io.cucumber.plugin.SummaryPrinter;
 
-              public class CucumberJava8Definitions implements Plugin, SummaryPrinter {
-              }
-              """,
-            """
-              package com.example.app;
+                                public class CucumberJava8Definitions implements Plugin, SummaryPrinter {
+                                }
+                                """,
+                        """
+                                package com.example.app;
 
-              import io.cucumber.plugin.Plugin;
+                                import io.cucumber.plugin.Plugin;
 
-              public class CucumberJava8Definitions implements Plugin {
-              }
-              """
-          ));
+                                public class CucumberJava8Definitions implements Plugin {
+                                }
+                                """
+                ));
     }
 }

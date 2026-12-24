@@ -39,190 +39,190 @@ class AddJacksonForCucumberPluginsTest implements RewriteTest {
     @Override
     public void defaults(RecipeSpec spec) {
         spec.recipe(new AddJacksonForCucumberPlugins())
-          .parser(JavaParser.fromJavaVersion().classpathFromResources(new InMemoryExecutionContext(),
-            "cucumber-junit-7",
-            "cucumber-testng-7",
-            "cucumber-junit-platform-engine-7",
-            "junit-platform-suite-api-1"));
+                .parser(JavaParser.fromJavaVersion().classpathFromResources(new InMemoryExecutionContext(),
+                        "cucumber-junit-7",
+                        "cucumber-testng-7",
+                        "cucumber-junit-platform-engine-7",
+                        "junit-platform-suite-api-1"));
     }
 
     //language=xml
     private static final String POM = """
-      <project>
-          <groupId>com.example</groupId>
-          <artifactId>app</artifactId>
-          <version>1.0.0</version>
-          <dependencies>
-              <dependency>
-                  <groupId>io.cucumber</groupId>
-                  <artifactId>cucumber-java</artifactId>
-                  <version>7.18.0</version>
-                  <scope>test</scope>
-              </dependency>
-          </dependencies>
-      </project>
-      """;
+            <project>
+                <groupId>com.example</groupId>
+                <artifactId>app</artifactId>
+                <version>1.0.0</version>
+                <dependencies>
+                    <dependency>
+                        <groupId>io.cucumber</groupId>
+                        <artifactId>cucumber-java</artifactId>
+                        <version>7.18.0</version>
+                        <scope>test</scope>
+                    </dependency>
+                </dependencies>
+            </project>
+            """;
 
     private static SourceSpecs pomGainingJackson() {
         return pomXml(POM, spec -> spec.after(pom -> assertThat(pom)
-          .containsPattern(jackson2AtTestScope("com.fasterxml.jackson.core", "jackson-databind"))
-          .containsPattern(jackson2AtTestScope("com.fasterxml.jackson.datatype", "jackson-datatype-jdk8"))
-          .actual()));
+                .containsPattern(jackson2AtTestScope("com.fasterxml.jackson.core", "jackson-databind"))
+                .containsPattern(jackson2AtTestScope("com.fasterxml.jackson.datatype", "jackson-datatype-jdk8"))
+                .actual()));
     }
 
     private static String jackson2AtTestScope(String groupId, String artifactId) {
         return "<groupId>%s</groupId>\\s*<artifactId>%s</artifactId>\\s*<version>2\\.\\d+\\.\\d+</version>\\s*<scope>test</scope>"
-          .formatted(groupId, artifactId);
+                .formatted(groupId, artifactId);
     }
 
     @DocumentExample
     @Test
     void htmlPluginInJUnitPlatformProperties() {
         rewriteRun(
-          mavenProject("app",
-            pomGainingJackson(),
-            srcTestResources(
-              properties(
-                """
-                  cucumber.plugin=pretty, html:target/cucumber-reports/cucumber.html
-                  """,
-                spec -> spec.path("junit-platform.properties")
-              )
-            )
-          )
+                mavenProject("app",
+                        pomGainingJackson(),
+                        srcTestResources(
+                                properties(
+                                        """
+                                                cucumber.plugin=pretty, html:target/cucumber-reports/cucumber.html
+                                                """,
+                                        spec -> spec.path("junit-platform.properties")
+                                )
+                        )
+                )
         );
     }
 
     @Test
     void jsonPluginInCucumberOptions() {
         rewriteRun(
-          mavenProject("app",
-            pomGainingJackson(),
-            srcTestJava(
-              //language=java
-              java(
-                """
-                  import io.cucumber.junit.CucumberOptions;
+                mavenProject("app",
+                        pomGainingJackson(),
+                        srcTestJava(
+                                //language=java
+                                java(
+                                        """
+                                                import io.cucumber.junit.CucumberOptions;
 
-                  @CucumberOptions(plugin = {"pretty", "json:target/cucumber.json"})
-                  public class RunCucumberTest {
-                  }
-                  """
-              )
-            )
-          )
+                                                @CucumberOptions(plugin = {"pretty", "json:target/cucumber.json"})
+                                                public class RunCucumberTest {
+                                                }
+                                                """
+                                )
+                        )
+                )
         );
     }
 
     @Test
     void jsonPluginInCucumberApiCucumberOptions() {
         rewriteRun(
-          // Before `UpgradeCucumber5x` moves it, which the scan does not see
-          spec -> spec.parser(JavaParser.fromJavaVersion().classpathFromResources(new InMemoryExecutionContext(),
-            "cucumber-core-4.8.1",
-            "cucumber-junit-4.8.1",
-            "junit-4")),
-          mavenProject("app",
-            pomGainingJackson(),
-            srcTestJava(
-              //language=java
-              java(
-                """
-                  import cucumber.api.CucumberOptions;
-                  import cucumber.api.junit.Cucumber;
-                  import org.junit.runner.RunWith;
+                // Before `UpgradeCucumber5x` moves it, which the scan does not see
+                spec -> spec.parser(JavaParser.fromJavaVersion().classpathFromResources(new InMemoryExecutionContext(),
+                        "cucumber-core-4.8.1",
+                        "cucumber-junit-4.8.1",
+                        "junit-4")),
+                mavenProject("app",
+                        pomGainingJackson(),
+                        srcTestJava(
+                                //language=java
+                                java(
+                                        """
+                                                import cucumber.api.CucumberOptions;
+                                                import cucumber.api.junit.Cucumber;
+                                                import org.junit.runner.RunWith;
 
-                  @RunWith(Cucumber.class)
-                  @CucumberOptions(plugin = {"progress", "json:cucumber-results.json"})
-                  public class RunCucumberIT {
-                  }
-                  """
-              )
-            )
-          )
+                                                @RunWith(Cucumber.class)
+                                                @CucumberOptions(plugin = {"progress", "json:cucumber-results.json"})
+                                                public class RunCucumberIT {
+                                                }
+                                                """
+                                )
+                        )
+                )
         );
     }
 
     @Test
     void publishInTestNGCucumberOptions() {
         rewriteRun(
-          mavenProject("app",
-            pomGainingJackson(),
-            srcTestJava(
-              //language=java
-              java(
-                """
-                  import io.cucumber.testng.AbstractTestNGCucumberTests;
-                  import io.cucumber.testng.CucumberOptions;
+                mavenProject("app",
+                        pomGainingJackson(),
+                        srcTestJava(
+                                //language=java
+                                java(
+                                        """
+                                                import io.cucumber.testng.AbstractTestNGCucumberTests;
+                                                import io.cucumber.testng.CucumberOptions;
 
-                  @CucumberOptions(publish = true)
-                  public class RunCucumberTest extends AbstractTestNGCucumberTests {
-                  }
-                  """
-              )
-            )
-          )
+                                                @CucumberOptions(publish = true)
+                                                public class RunCucumberTest extends AbstractTestNGCucumberTests {
+                                                }
+                                                """
+                                )
+                        )
+                )
         );
     }
 
     @Test
     void messagePluginInConfigurationParameter() {
         rewriteRun(
-          mavenProject("app",
-            pomGainingJackson(),
-            srcTestJava(
-              //language=java
-              java(
-                """
-                  import org.junit.platform.suite.api.ConfigurationParameter;
-                  import org.junit.platform.suite.api.IncludeEngines;
-                  import org.junit.platform.suite.api.SelectClasspathResource;
-                  import org.junit.platform.suite.api.Suite;
+                mavenProject("app",
+                        pomGainingJackson(),
+                        srcTestJava(
+                                //language=java
+                                java(
+                                        """
+                                                import org.junit.platform.suite.api.ConfigurationParameter;
+                                                import org.junit.platform.suite.api.IncludeEngines;
+                                                import org.junit.platform.suite.api.SelectClasspathResource;
+                                                import org.junit.platform.suite.api.Suite;
 
-                  import static io.cucumber.junit.platform.engine.Constants.PLUGIN_PROPERTY_NAME;
+                                                import static io.cucumber.junit.platform.engine.Constants.PLUGIN_PROPERTY_NAME;
 
-                  @Suite
-                  @IncludeEngines("cucumber")
-                  @SelectClasspathResource("features")
-                  @ConfigurationParameter(key = PLUGIN_PROPERTY_NAME, value = "pretty, message:target/cucumber.ndjson")
-                  public class RunCucumberTest {
-                  }
-                  """
-              )
-            )
-          )
+                                                @Suite
+                                                @IncludeEngines("cucumber")
+                                                @SelectClasspathResource("features")
+                                                @ConfigurationParameter(key = PLUGIN_PROPERTY_NAME, value = "pretty, message:target/cucumber.ndjson")
+                                                public class RunCucumberTest {
+                                                }
+                                                """
+                                )
+                        )
+                )
         );
     }
 
     @Test
     void onlyTheModuleConfiguringThePlugin() {
         rewriteRun(
-          mavenProject("app",
-            pomGainingJackson(),
-            srcTestResources(
-              properties("cucumber.plugin=timeline:target/timeline", spec -> spec.path("junit-platform.properties"))
-            )
-          ),
-          mavenProject("other",
-            //language=xml
-            pomXml(
-              """
-                <project>
-                    <groupId>com.example</groupId>
-                    <artifactId>other</artifactId>
-                    <version>1.0.0</version>
-                    <dependencies>
-                        <dependency>
-                            <groupId>io.cucumber</groupId>
-                            <artifactId>cucumber-java</artifactId>
-                            <version>7.18.0</version>
-                            <scope>test</scope>
-                        </dependency>
-                    </dependencies>
-                </project>
-                """
-            )
-          )
+                mavenProject("app",
+                        pomGainingJackson(),
+                        srcTestResources(
+                                properties("cucumber.plugin=timeline:target/timeline", spec -> spec.path("junit-platform.properties"))
+                        )
+                ),
+                mavenProject("other",
+                        //language=xml
+                        pomXml(
+                                """
+                                        <project>
+                                            <groupId>com.example</groupId>
+                                            <artifactId>other</artifactId>
+                                            <version>1.0.0</version>
+                                            <dependencies>
+                                                <dependency>
+                                                    <groupId>io.cucumber</groupId>
+                                                    <artifactId>cucumber-java</artifactId>
+                                                    <version>7.18.0</version>
+                                                    <scope>test</scope>
+                                                </dependency>
+                                            </dependencies>
+                                        </project>
+                                        """
+                        )
+                )
         );
     }
 
@@ -231,105 +231,105 @@ class AddJacksonForCucumberPluginsTest implements RewriteTest {
 
         @ParameterizedTest
         @ValueSource(strings = {
-          "cucumber.plugin=pretty, junit:target/cucumber.xml, rerun:target/rerun.txt",
-          "cucumber.publish.enabled=false",
-          "cucumber.publish.quiet=true"
+                "cucumber.plugin=pretty, junit:target/cucumber.xml, rerun:target/rerun.txt",
+                "cucumber.publish.enabled=false",
+                "cucumber.publish.quiet=true"
         })
         void noPluginNeedingJackson(String property) {
             rewriteRun(
-              mavenProject("app",
-                pomXml(POM),
-                srcTestResources(
-                  properties(property, spec -> spec.path("cucumber.properties"))
-                )
-              )
+                    mavenProject("app",
+                            pomXml(POM),
+                            srcTestResources(
+                                    properties(property, spec -> spec.path("cucumber.properties"))
+                            )
+                    )
             );
         }
 
         @Test
         void cucumberPluginKeyOutsideOfCucumberProperties() {
             rewriteRun(
-              mavenProject("app",
-                pomXml(POM),
-                srcMainResources(
-                  properties("cucumber.plugin=html:target/cucumber.html", spec -> spec.path("application.properties"))
-                )
-              )
+                    mavenProject("app",
+                            pomXml(POM),
+                            srcMainResources(
+                                    properties("cucumber.plugin=html:target/cucumber.html", spec -> spec.path("application.properties"))
+                            )
+                    )
             );
         }
 
         @Test
         void jackson2AlreadyPresent() {
             rewriteRun(
-              mavenProject("app",
-                //language=xml
-                pomXml(
-                  """
-                    <project>
-                        <groupId>com.example</groupId>
-                        <artifactId>app</artifactId>
-                        <version>1.0.0</version>
-                        <dependencies>
-                            <dependency>
-                                <groupId>com.fasterxml.jackson.core</groupId>
-                                <artifactId>jackson-databind</artifactId>
-                                <version>2.17.2</version>
-                                <scope>test</scope>
-                            </dependency>
-                            <dependency>
-                                <groupId>com.fasterxml.jackson.datatype</groupId>
-                                <artifactId>jackson-datatype-jdk8</artifactId>
-                                <version>2.17.2</version>
-                                <scope>test</scope>
-                            </dependency>
-                            <dependency>
-                                <groupId>io.cucumber</groupId>
-                                <artifactId>cucumber-java</artifactId>
-                                <version>7.18.0</version>
-                                <scope>test</scope>
-                            </dependency>
-                        </dependencies>
-                    </project>
-                    """
-                ),
-                srcTestResources(
-                  properties("cucumber.plugin=html:target/cucumber.html", spec -> spec.path("junit-platform.properties"))
-                )
-              )
+                    mavenProject("app",
+                            //language=xml
+                            pomXml(
+                                    """
+                                            <project>
+                                                <groupId>com.example</groupId>
+                                                <artifactId>app</artifactId>
+                                                <version>1.0.0</version>
+                                                <dependencies>
+                                                    <dependency>
+                                                        <groupId>com.fasterxml.jackson.core</groupId>
+                                                        <artifactId>jackson-databind</artifactId>
+                                                        <version>2.17.2</version>
+                                                        <scope>test</scope>
+                                                    </dependency>
+                                                    <dependency>
+                                                        <groupId>com.fasterxml.jackson.datatype</groupId>
+                                                        <artifactId>jackson-datatype-jdk8</artifactId>
+                                                        <version>2.17.2</version>
+                                                        <scope>test</scope>
+                                                    </dependency>
+                                                    <dependency>
+                                                        <groupId>io.cucumber</groupId>
+                                                        <artifactId>cucumber-java</artifactId>
+                                                        <version>7.18.0</version>
+                                                        <scope>test</scope>
+                                                    </dependency>
+                                                </dependencies>
+                                            </project>
+                                            """
+                            ),
+                            srcTestResources(
+                                    properties("cucumber.plugin=html:target/cucumber.html", spec -> spec.path("junit-platform.properties"))
+                            )
+                    )
             );
         }
 
         @Test
         void jackson3AlreadyPresent() {
             rewriteRun(
-              mavenProject("app",
-                //language=xml
-                pomXml(
-                  """
-                    <project>
-                        <groupId>com.example</groupId>
-                        <artifactId>app</artifactId>
-                        <version>1.0.0</version>
-                        <dependencies>
-                            <dependency>
-                                <groupId>tools.jackson.core</groupId>
-                                <artifactId>jackson-databind</artifactId>
-                                <version>3.0.0</version>
-                            </dependency>
-                            <dependency>
-                                <groupId>io.cucumber</groupId>
-                                <artifactId>cucumber-java</artifactId>
-                                <version>7.18.0</version>
-                                <scope>test</scope>
-                            </dependency>
-                        </dependencies>
-                    </project>
-                    """
-                ),
-                srcTestResources(
-                  properties("cucumber.plugin=html:target/cucumber.html", spec -> spec.path("junit-platform.properties"))
-                )
-              )
+                    mavenProject("app",
+                            //language=xml
+                            pomXml(
+                                    """
+                                            <project>
+                                                <groupId>com.example</groupId>
+                                                <artifactId>app</artifactId>
+                                                <version>1.0.0</version>
+                                                <dependencies>
+                                                    <dependency>
+                                                        <groupId>tools.jackson.core</groupId>
+                                                        <artifactId>jackson-databind</artifactId>
+                                                        <version>3.0.0</version>
+                                                    </dependency>
+                                                    <dependency>
+                                                        <groupId>io.cucumber</groupId>
+                                                        <artifactId>cucumber-java</artifactId>
+                                                        <version>7.18.0</version>
+                                                        <scope>test</scope>
+                                                    </dependency>
+                                                </dependencies>
+                                            </project>
+                                            """
+                            ),
+                            srcTestResources(
+                                    properties("cucumber.plugin=html:target/cucumber.html", spec -> spec.path("junit-platform.properties"))
+                            )
+                    )
             );
         }
     }
