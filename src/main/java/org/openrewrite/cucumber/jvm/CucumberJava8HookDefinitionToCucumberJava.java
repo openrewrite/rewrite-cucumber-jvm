@@ -72,7 +72,7 @@ public class CucumberJava8HookDefinitionToCucumberJava extends Recipe {
                 Preconditions.or(
                         new UsesMethod<>(HOOK_BODY_DEFINITION, true),
                         new UsesMethod<>(HOOK_NO_ARGS_BODY_DEFINITION, true))
-                , new JavaVisitor<ExecutionContext>() {
+        , new JavaVisitor<ExecutionContext>() {
 
                     @Override
                     public @Nullable J visitMethodInvocation(J.MethodInvocation mi, ExecutionContext ctx) {
@@ -165,7 +165,7 @@ public class CucumberJava8HookDefinitionToCucumberJava extends Recipe {
      *                      {@link #IO_CUCUMBER_JAVA8_HOOK_NO_ARGS_BODY}, and so is handed the running scenario
      */
     private static @Nullable HookArguments parseHookBody(String annotationName, Expression body,
-                                                         boolean takesScenario) {
+            boolean takesScenario) {
         if (body instanceof J.Lambda) {
             J.Lambda lambda = (J.Lambda) body;
             J parameter = lambda.getParameters().getParameters().get(0);

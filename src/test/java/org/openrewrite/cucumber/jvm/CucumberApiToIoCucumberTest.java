@@ -30,300 +30,300 @@ class CucumberApiToIoCucumberTest implements RewriteTest {
     @Override
     public void defaults(RecipeSpec spec) {
         spec.recipeFromResources("org.openrewrite.cucumber.jvm.CucumberApiToIoCucumber")
-          .parser(JavaParser.fromJavaVersion()
-            .classpathFromResources(new InMemoryExecutionContext(),
-              "cucumber-core-4.8.1",
-              "cucumber-java-4.8.1",
-              "cucumber-junit-4.8.1",
-              "cucumber-testng-4.8.1"));
+                .parser(JavaParser.fromJavaVersion()
+                        .classpathFromResources(new InMemoryExecutionContext(),
+                                "cucumber-core-4.8.1",
+                                "cucumber-java-4.8.1",
+                                "cucumber-junit-4.8.1",
+                                "cucumber-testng-4.8.1"));
     }
 
     @DocumentExample
     @Test
     void typeRegistryConfigurerMovesToCoreApi() {
         rewriteRun(
-          //language=java
-          java(
-            """
-              package com.example.app;
+                //language=java
+                java(
+                        """
+                                package com.example.app;
 
-              import cucumber.api.TypeRegistry;
-              import cucumber.api.TypeRegistryConfigurer;
+                                import cucumber.api.TypeRegistry;
+                                import cucumber.api.TypeRegistryConfigurer;
 
-              import java.util.Locale;
+                                import java.util.Locale;
 
-              public class DataTableConfigurer implements TypeRegistryConfigurer {
-                  @Override
-                  public Locale locale() {
-                      return Locale.ENGLISH;
-                  }
+                                public class DataTableConfigurer implements TypeRegistryConfigurer {
+                                    @Override
+                                    public Locale locale() {
+                                        return Locale.ENGLISH;
+                                    }
 
-                  @Override
-                  public void configureTypeRegistry(TypeRegistry typeRegistry) {
-                  }
-              }
-              """,
-            """
-              package com.example.app;
+                                    @Override
+                                    public void configureTypeRegistry(TypeRegistry typeRegistry) {
+                                    }
+                                }
+                                """,
+                        """
+                                package com.example.app;
 
-              import io.cucumber.core.api.TypeRegistry;
-              import io.cucumber.core.api.TypeRegistryConfigurer;
+                                import io.cucumber.core.api.TypeRegistry;
+                                import io.cucumber.core.api.TypeRegistryConfigurer;
 
-              import java.util.Locale;
+                                import java.util.Locale;
 
-              public class DataTableConfigurer implements TypeRegistryConfigurer {
-                  @Override
-                  public Locale locale() {
-                      return Locale.ENGLISH;
-                  }
+                                public class DataTableConfigurer implements TypeRegistryConfigurer {
+                                    @Override
+                                    public Locale locale() {
+                                        return Locale.ENGLISH;
+                                    }
 
-                  @Override
-                  public void configureTypeRegistry(TypeRegistry typeRegistry) {
-                  }
-              }
-              """
-          ));
+                                    @Override
+                                    public void configureTypeRegistry(TypeRegistry typeRegistry) {
+                                    }
+                                }
+                                """
+                ));
     }
 
     @Test
     void glueTypesMoveToIoCucumberJava() {
         rewriteRun(
-          //language=java
-          java(
-            """
-              package com.example.app;
+                //language=java
+                java(
+                        """
+                                package com.example.app;
 
-              import cucumber.api.PendingException;
-              import cucumber.api.Scenario;
-              import cucumber.api.java.Before;
-              import cucumber.api.java.en.Given;
+                                import cucumber.api.PendingException;
+                                import cucumber.api.Scenario;
+                                import cucumber.api.java.Before;
+                                import cucumber.api.java.en.Given;
 
-              public class StepDefinitions {
-                  @Before
-                  public void before(Scenario scenario) {
-                  }
+                                public class StepDefinitions {
+                                    @Before
+                                    public void before(Scenario scenario) {
+                                    }
 
-                  @Given("a step")
-                  public void aStep() {
-                      throw new PendingException();
-                  }
-              }
-              """,
-            """
-              package com.example.app;
+                                    @Given("a step")
+                                    public void aStep() {
+                                        throw new PendingException();
+                                    }
+                                }
+                                """,
+                        """
+                                package com.example.app;
 
-              import io.cucumber.java.Before;
-              import io.cucumber.java.en.Given;
-              import io.cucumber.java.PendingException;
-              import io.cucumber.java.Scenario;
+                                import io.cucumber.java.Before;
+                                import io.cucumber.java.en.Given;
+                                import io.cucumber.java.PendingException;
+                                import io.cucumber.java.Scenario;
 
-              public class StepDefinitions {
-                  @Before
-                  public void before(Scenario scenario) {
-                  }
+                                public class StepDefinitions {
+                                    @Before
+                                    public void before(Scenario scenario) {
+                                    }
 
-                  @Given("a step")
-                  public void aStep() {
-                      throw new PendingException();
-                  }
-              }
-              """
-          ));
+                                    @Given("a step")
+                                    public void aStep() {
+                                        throw new PendingException();
+                                    }
+                                }
+                                """
+                ));
     }
 
     @Test
     void junitRunnerMovesToIoCucumberJunit() {
         rewriteRun(
-          //language=java
-          java(
-            """
-              package com.example.app;
+                //language=java
+                java(
+                        """
+                                package com.example.app;
 
-              import cucumber.api.CucumberOptions;
-              import cucumber.api.SnippetType;
-              import cucumber.api.junit.Cucumber;
+                                import cucumber.api.CucumberOptions;
+                                import cucumber.api.SnippetType;
+                                import cucumber.api.junit.Cucumber;
 
-              @CucumberOptions(snippets = SnippetType.CAMELCASE)
-              public class RunCucumberTest {
-                  Class<?> runner = Cucumber.class;
-              }
-              """,
-            """
-              package com.example.app;
+                                @CucumberOptions(snippets = SnippetType.CAMELCASE)
+                                public class RunCucumberTest {
+                                    Class<?> runner = Cucumber.class;
+                                }
+                                """,
+                        """
+                                package com.example.app;
 
-              import io.cucumber.junit.Cucumber;
-              import io.cucumber.junit.CucumberOptions;
+                                import io.cucumber.junit.Cucumber;
+                                import io.cucumber.junit.CucumberOptions;
 
-              @CucumberOptions(snippets = CucumberOptions.SnippetType.CAMELCASE)
-              public class RunCucumberTest {
-                  Class<?> runner = Cucumber.class;
-              }
-              """
-          ));
+                                @CucumberOptions(snippets = CucumberOptions.SnippetType.CAMELCASE)
+                                public class RunCucumberTest {
+                                    Class<?> runner = Cucumber.class;
+                                }
+                                """
+                ));
     }
 
     @Test
     void ngRunnerMovesToIoCucumberTestNg() {
         rewriteRun(
-          //language=java
-          java(
-            """
-              package com.example.app;
+                //language=java
+                java(
+                        """
+                                package com.example.app;
 
-              import cucumber.api.CucumberOptions;
-              import cucumber.api.testng.AbstractTestNGCucumberTests;
+                                import cucumber.api.CucumberOptions;
+                                import cucumber.api.testng.AbstractTestNGCucumberTests;
 
-              @CucumberOptions(features = "classpath:features")
-              public class RunCucumberTest extends AbstractTestNGCucumberTests {
-              }
-              """,
-            """
-              package com.example.app;
+                                @CucumberOptions(features = "classpath:features")
+                                public class RunCucumberTest extends AbstractTestNGCucumberTests {
+                                }
+                                """,
+                        """
+                                package com.example.app;
 
-              import io.cucumber.testng.AbstractTestNGCucumberTests;
-              import io.cucumber.testng.CucumberOptions;
+                                import io.cucumber.testng.AbstractTestNGCucumberTests;
+                                import io.cucumber.testng.CucumberOptions;
 
-              @CucumberOptions(features = "classpath:features")
-              public class RunCucumberTest extends AbstractTestNGCucumberTests {
-              }
-              """
-          ));
+                                @CucumberOptions(features = "classpath:features")
+                                public class RunCucumberTest extends AbstractTestNGCucumberTests {
+                                }
+                                """
+                ));
     }
 
     @Test
     void pluginTypesMoveToIoCucumberPlugin() {
         rewriteRun(
-          //language=java
-          java(
-            """
-              package com.example.app;
+                //language=java
+                java(
+                        """
+                                package com.example.app;
 
-              import cucumber.api.SummaryPrinter;
-              import cucumber.api.event.EventListener;
-              import cucumber.api.event.EventPublisher;
-              import cucumber.api.event.TestRunFinished;
-              import cucumber.api.formatter.ColorAware;
+                                import cucumber.api.SummaryPrinter;
+                                import cucumber.api.event.EventListener;
+                                import cucumber.api.event.EventPublisher;
+                                import cucumber.api.event.TestRunFinished;
+                                import cucumber.api.formatter.ColorAware;
 
-              public class MyFormatter implements EventListener, ColorAware, SummaryPrinter {
-                  @Override
-                  public void setEventPublisher(EventPublisher publisher) {
-                  }
+                                public class MyFormatter implements EventListener, ColorAware, SummaryPrinter {
+                                    @Override
+                                    public void setEventPublisher(EventPublisher publisher) {
+                                    }
 
-                  @Override
-                  public void setMonochrome(boolean monochrome) {
-                  }
+                                    @Override
+                                    public void setMonochrome(boolean monochrome) {
+                                    }
 
-                  public void finished(TestRunFinished event) {
-                  }
-              }
-              """,
-            """
-              package com.example.app;
+                                    public void finished(TestRunFinished event) {
+                                    }
+                                }
+                                """,
+                        """
+                                package com.example.app;
 
-              import io.cucumber.plugin.ColorAware;
-              import io.cucumber.plugin.SummaryPrinter;
-              import io.cucumber.plugin.event.EventPublisher;
-              import io.cucumber.plugin.event.TestRunFinished;
-              import io.cucumber.plugin.EventListener;
+                                import io.cucumber.plugin.ColorAware;
+                                import io.cucumber.plugin.SummaryPrinter;
+                                import io.cucumber.plugin.event.EventPublisher;
+                                import io.cucumber.plugin.event.TestRunFinished;
+                                import io.cucumber.plugin.EventListener;
 
-              public class MyFormatter implements EventListener, ColorAware, SummaryPrinter {
-                  @Override
-                  public void setEventPublisher(EventPublisher publisher) {
-                  }
+                                public class MyFormatter implements EventListener, ColorAware, SummaryPrinter {
+                                    @Override
+                                    public void setEventPublisher(EventPublisher publisher) {
+                                    }
 
-                  @Override
-                  public void setMonochrome(boolean monochrome) {
-                  }
+                                    @Override
+                                    public void setMonochrome(boolean monochrome) {
+                                    }
 
-                  public void finished(TestRunFinished event) {
-                  }
-              }
-              """
-          ));
+                                    public void finished(TestRunFinished event) {
+                                    }
+                                }
+                                """
+                ));
     }
 
     @Test
     void objectFactoryMovesToCoreBackend() {
         rewriteRun(
-          //language=java
-          java(
-            """
-              package com.example.app;
+                //language=java
+                java(
+                        """
+                                package com.example.app;
 
-              import cucumber.api.java.ObjectFactory;
+                                import cucumber.api.java.ObjectFactory;
 
-              public abstract class MyObjectFactory implements ObjectFactory {
-              }
-              """,
-            """
-              package com.example.app;
+                                public abstract class MyObjectFactory implements ObjectFactory {
+                                }
+                                """,
+                        """
+                                package com.example.app;
 
-              import io.cucumber.core.backend.ObjectFactory;
+                                import io.cucumber.core.backend.ObjectFactory;
 
-              public abstract class MyObjectFactory implements ObjectFactory {
-              }
-              """
-          ));
+                                public abstract class MyObjectFactory implements ObjectFactory {
+                                }
+                                """
+                ));
     }
 
     @Test
     void dataTableMovesToIoCucumberDatatable() {
         rewriteRun(
-          // `cucumber.api.DataTable` was gone by 4.x, and 1.2.5 redeclares most of the types used above
-          spec -> spec.parser(JavaParser.fromJavaVersion()
-            .classpathFromResources(new InMemoryExecutionContext(), "cucumber-core-1.2.5")),
-          //language=java
-          java(
-            """
-              package com.example.app;
+                // `cucumber.api.DataTable` was gone by 4.x, and 1.2.5 redeclares most of the types used above
+                spec -> spec.parser(JavaParser.fromJavaVersion()
+                        .classpathFromResources(new InMemoryExecutionContext(), "cucumber-core-1.2.5")),
+                //language=java
+                java(
+                        """
+                                package com.example.app;
 
-              import cucumber.api.DataTable;
+                                import cucumber.api.DataTable;
 
-              public class StepDefinitions {
-                  public void aStep(DataTable table) {
-                  }
-              }
-              """,
-            """
-              package com.example.app;
+                                public class StepDefinitions {
+                                    public void aStep(DataTable table) {
+                                    }
+                                }
+                                """,
+                        """
+                                package com.example.app;
 
-              import io.cucumber.datatable.DataTable;
+                                import io.cucumber.datatable.DataTable;
 
-              public class StepDefinitions {
-                  public void aStep(DataTable table) {
-                  }
-              }
-              """
-          ));
+                                public class StepDefinitions {
+                                    public void aStep(DataTable table) {
+                                    }
+                                }
+                                """
+                ));
     }
 
     @Test
     void cliMainMovesToCoreCli() {
         rewriteRun(
-          //language=java
-          java(
-            """
-              package com.example.app;
+                //language=java
+                java(
+                        """
+                                package com.example.app;
 
-              import cucumber.api.cli.Main;
+                                import cucumber.api.cli.Main;
 
-              public class Runner {
-                  public static void main(String[] args) {
-                      Main.main(args);
-                  }
-              }
-              """,
-            """
-              package com.example.app;
+                                public class Runner {
+                                    public static void main(String[] args) {
+                                        Main.main(args);
+                                    }
+                                }
+                                """,
+                        """
+                                package com.example.app;
 
-              import io.cucumber.core.cli.Main;
+                                import io.cucumber.core.cli.Main;
 
-              public class Runner {
-                  public static void main(String[] args) {
-                      Main.main(args);
-                  }
-              }
-              """
-          ));
+                                public class Runner {
+                                    public static void main(String[] args) {
+                                        Main.main(args);
+                                    }
+                                }
+                                """
+                ));
     }
 }

@@ -41,817 +41,817 @@ class CucumberJvmDepsToCucumberJavaTest implements RewriteTest {
     @Test
     void mavenTestDependency() {
         rewriteRun(
-          pomXml(
-            """
-              <project>
-                  <groupId>com.example</groupId>
-                  <artifactId>app</artifactId>
-                  <version>1.0.0</version>
-                  <dependencies>
-                      <dependency>
-                          <groupId>io.cucumber</groupId>
-                          <artifactId>cucumber-jvm-deps</artifactId>
-                          <version>1.0.6</version>
-                          <scope>test</scope>
-                      </dependency>
-                  </dependencies>
-              </project>
-              """,
-            spec -> spec.after(actual -> """
-              <project>
-                  <groupId>com.example</groupId>
-                  <artifactId>app</artifactId>
-                  <version>1.0.0</version>
-                  <dependencies>
-                      <dependency>
-                          <groupId>io.cucumber</groupId>
-                          <artifactId>cucumber-java</artifactId>
-                          <version>%s</version>
-                          <scope>test</scope>
-                      </dependency>
-                  </dependencies>
-              </project>
-              """.formatted(cucumberJavaVersion(actual)))
-          )
+                pomXml(
+                        """
+                                <project>
+                                    <groupId>com.example</groupId>
+                                    <artifactId>app</artifactId>
+                                    <version>1.0.0</version>
+                                    <dependencies>
+                                        <dependency>
+                                            <groupId>io.cucumber</groupId>
+                                            <artifactId>cucumber-jvm-deps</artifactId>
+                                            <version>1.0.6</version>
+                                            <scope>test</scope>
+                                        </dependency>
+                                    </dependencies>
+                                </project>
+                                """,
+                        spec -> spec.after(actual -> """
+                                <project>
+                                    <groupId>com.example</groupId>
+                                    <artifactId>app</artifactId>
+                                    <version>1.0.0</version>
+                                    <dependencies>
+                                        <dependency>
+                                            <groupId>io.cucumber</groupId>
+                                            <artifactId>cucumber-java</artifactId>
+                                            <version>%s</version>
+                                            <scope>test</scope>
+                                        </dependency>
+                                    </dependencies>
+                                </project>
+                                """.formatted(cucumberJavaVersion(actual)))
+                )
         );
     }
 
     @Test
     void mavenDependencyManagement() {
         rewriteRun(
-          pomXml(
-            """
-              <project>
-                  <groupId>com.example</groupId>
-                  <artifactId>app</artifactId>
-                  <version>1.0.0</version>
-                  <dependencyManagement>
-                      <dependencies>
-                          <dependency>
-                              <groupId>io.cucumber</groupId>
-                              <artifactId>cucumber-jvm-deps</artifactId>
-                              <version>1.0.6</version>
-                          </dependency>
-                      </dependencies>
-                  </dependencyManagement>
-                  <dependencies>
-                      <dependency>
-                          <groupId>io.cucumber</groupId>
-                          <artifactId>cucumber-jvm-deps</artifactId>
-                          <scope>test</scope>
-                      </dependency>
-                  </dependencies>
-              </project>
-              """,
-            spec -> spec.after(actual -> """
-              <project>
-                  <groupId>com.example</groupId>
-                  <artifactId>app</artifactId>
-                  <version>1.0.0</version>
-                  <dependencyManagement>
-                      <dependencies>
-                          <dependency>
-                              <groupId>io.cucumber</groupId>
-                              <artifactId>cucumber-java</artifactId>
-                              <version>%s</version>
-                          </dependency>
-                      </dependencies>
-                  </dependencyManagement>
-                  <dependencies>
-                      <dependency>
-                          <groupId>io.cucumber</groupId>
-                          <artifactId>cucumber-java</artifactId>
-                          <scope>test</scope>
-                      </dependency>
-                  </dependencies>
-              </project>
-              """.formatted(cucumberJavaVersion(actual)))
-          )
+                pomXml(
+                        """
+                                <project>
+                                    <groupId>com.example</groupId>
+                                    <artifactId>app</artifactId>
+                                    <version>1.0.0</version>
+                                    <dependencyManagement>
+                                        <dependencies>
+                                            <dependency>
+                                                <groupId>io.cucumber</groupId>
+                                                <artifactId>cucumber-jvm-deps</artifactId>
+                                                <version>1.0.6</version>
+                                            </dependency>
+                                        </dependencies>
+                                    </dependencyManagement>
+                                    <dependencies>
+                                        <dependency>
+                                            <groupId>io.cucumber</groupId>
+                                            <artifactId>cucumber-jvm-deps</artifactId>
+                                            <scope>test</scope>
+                                        </dependency>
+                                    </dependencies>
+                                </project>
+                                """,
+                        spec -> spec.after(actual -> """
+                                <project>
+                                    <groupId>com.example</groupId>
+                                    <artifactId>app</artifactId>
+                                    <version>1.0.0</version>
+                                    <dependencyManagement>
+                                        <dependencies>
+                                            <dependency>
+                                                <groupId>io.cucumber</groupId>
+                                                <artifactId>cucumber-java</artifactId>
+                                                <version>%s</version>
+                                            </dependency>
+                                        </dependencies>
+                                    </dependencyManagement>
+                                    <dependencies>
+                                        <dependency>
+                                            <groupId>io.cucumber</groupId>
+                                            <artifactId>cucumber-java</artifactId>
+                                            <scope>test</scope>
+                                        </dependency>
+                                    </dependencies>
+                                </project>
+                                """.formatted(cucumberJavaVersion(actual)))
+                )
         );
     }
 
     @Test
     void mavenBomManagedTarget() {
         rewriteRun(
-          pomXml(
-            """
-              <project>
-                  <groupId>com.example</groupId>
-                  <artifactId>app</artifactId>
-                  <version>1.0.0</version>
-                  <dependencyManagement>
-                      <dependencies>
-                          <dependency>
-                              <groupId>io.cucumber</groupId>
-                              <artifactId>cucumber-bom</artifactId>
-                              <version>7.34.3</version>
-                              <type>pom</type>
-                              <scope>import</scope>
-                          </dependency>
-                      </dependencies>
-                  </dependencyManagement>
-                  <dependencies>
-                      <dependency>
-                          <groupId>io.cucumber</groupId>
-                          <artifactId>cucumber-jvm-deps</artifactId>
-                          <version>1.0.6</version>
-                          <scope>test</scope>
-                      </dependency>
-                  </dependencies>
-              </project>
-              """,
-            """
-              <project>
-                  <groupId>com.example</groupId>
-                  <artifactId>app</artifactId>
-                  <version>1.0.0</version>
-                  <dependencyManagement>
-                      <dependencies>
-                          <dependency>
-                              <groupId>io.cucumber</groupId>
-                              <artifactId>cucumber-bom</artifactId>
-                              <version>7.34.3</version>
-                              <type>pom</type>
-                              <scope>import</scope>
-                          </dependency>
-                      </dependencies>
-                  </dependencyManagement>
-                  <dependencies>
-                      <dependency>
-                          <groupId>io.cucumber</groupId>
-                          <artifactId>cucumber-java</artifactId>
-                          <scope>test</scope>
-                      </dependency>
-                  </dependencies>
-              </project>
-              """
-          )
+                pomXml(
+                        """
+                                <project>
+                                    <groupId>com.example</groupId>
+                                    <artifactId>app</artifactId>
+                                    <version>1.0.0</version>
+                                    <dependencyManagement>
+                                        <dependencies>
+                                            <dependency>
+                                                <groupId>io.cucumber</groupId>
+                                                <artifactId>cucumber-bom</artifactId>
+                                                <version>7.34.3</version>
+                                                <type>pom</type>
+                                                <scope>import</scope>
+                                            </dependency>
+                                        </dependencies>
+                                    </dependencyManagement>
+                                    <dependencies>
+                                        <dependency>
+                                            <groupId>io.cucumber</groupId>
+                                            <artifactId>cucumber-jvm-deps</artifactId>
+                                            <version>1.0.6</version>
+                                            <scope>test</scope>
+                                        </dependency>
+                                    </dependencies>
+                                </project>
+                                """,
+                        """
+                                <project>
+                                    <groupId>com.example</groupId>
+                                    <artifactId>app</artifactId>
+                                    <version>1.0.0</version>
+                                    <dependencyManagement>
+                                        <dependencies>
+                                            <dependency>
+                                                <groupId>io.cucumber</groupId>
+                                                <artifactId>cucumber-bom</artifactId>
+                                                <version>7.34.3</version>
+                                                <type>pom</type>
+                                                <scope>import</scope>
+                                            </dependency>
+                                        </dependencies>
+                                    </dependencyManagement>
+                                    <dependencies>
+                                        <dependency>
+                                            <groupId>io.cucumber</groupId>
+                                            <artifactId>cucumber-java</artifactId>
+                                            <scope>test</scope>
+                                        </dependency>
+                                    </dependencies>
+                                </project>
+                                """
+                )
         );
     }
 
     @Test
     void mavenExistingTarget() {
         rewriteRun(
-          pomXml(
-            """
-              <project>
-                  <groupId>com.example</groupId>
-                  <artifactId>app</artifactId>
-                  <version>1.0.0</version>
-                  <dependencies>
-                      <dependency>
-                          <groupId>io.cucumber</groupId>
-                          <artifactId>cucumber-java</artifactId>
-                          <version>7.34.3</version>
-                          <scope>test</scope>
-                      </dependency>
-                      <dependency>
-                          <groupId>io.cucumber</groupId>
-                          <artifactId>cucumber-jvm-deps</artifactId>
-                          <version>1.0.6</version>
-                          <scope>test</scope>
-                      </dependency>
-                  </dependencies>
-              </project>
-              """,
-            """
-              <project>
-                  <groupId>com.example</groupId>
-                  <artifactId>app</artifactId>
-                  <version>1.0.0</version>
-                  <dependencies>
-                      <dependency>
-                          <groupId>io.cucumber</groupId>
-                          <artifactId>cucumber-java</artifactId>
-                          <version>7.34.3</version>
-                          <scope>test</scope>
-                      </dependency>
-                  </dependencies>
-              </project>
-              """
-          )
+                pomXml(
+                        """
+                                <project>
+                                    <groupId>com.example</groupId>
+                                    <artifactId>app</artifactId>
+                                    <version>1.0.0</version>
+                                    <dependencies>
+                                        <dependency>
+                                            <groupId>io.cucumber</groupId>
+                                            <artifactId>cucumber-java</artifactId>
+                                            <version>7.34.3</version>
+                                            <scope>test</scope>
+                                        </dependency>
+                                        <dependency>
+                                            <groupId>io.cucumber</groupId>
+                                            <artifactId>cucumber-jvm-deps</artifactId>
+                                            <version>1.0.6</version>
+                                            <scope>test</scope>
+                                        </dependency>
+                                    </dependencies>
+                                </project>
+                                """,
+                        """
+                                <project>
+                                    <groupId>com.example</groupId>
+                                    <artifactId>app</artifactId>
+                                    <version>1.0.0</version>
+                                    <dependencies>
+                                        <dependency>
+                                            <groupId>io.cucumber</groupId>
+                                            <artifactId>cucumber-java</artifactId>
+                                            <version>7.34.3</version>
+                                            <scope>test</scope>
+                                        </dependency>
+                                    </dependencies>
+                                </project>
+                                """
+                )
         );
     }
 
     @Test
     void mavenExistingTargetKeepsItsScopeAndVersion() {
         rewriteRun(
-          pomXml(
-            """
-              <project>
-                  <groupId>com.example</groupId>
-                  <artifactId>app</artifactId>
-                  <version>1.0.0</version>
-                  <dependencies>
-                      <dependency>
-                          <groupId>io.cucumber</groupId>
-                          <artifactId>cucumber-java</artifactId>
-                          <version>7.18.0</version>
-                          <scope>test</scope>
-                      </dependency>
-                      <dependency>
-                          <groupId>io.cucumber</groupId>
-                          <artifactId>cucumber-jvm-deps</artifactId>
-                          <version>1.0.6</version>
-                      </dependency>
-                  </dependencies>
-              </project>
-              """,
-            """
-              <project>
-                  <groupId>com.example</groupId>
-                  <artifactId>app</artifactId>
-                  <version>1.0.0</version>
-                  <dependencies>
-                      <dependency>
-                          <groupId>io.cucumber</groupId>
-                          <artifactId>cucumber-java</artifactId>
-                          <version>7.18.0</version>
-                          <scope>test</scope>
-                      </dependency>
-                  </dependencies>
-              </project>
-              """
-          )
+                pomXml(
+                        """
+                                <project>
+                                    <groupId>com.example</groupId>
+                                    <artifactId>app</artifactId>
+                                    <version>1.0.0</version>
+                                    <dependencies>
+                                        <dependency>
+                                            <groupId>io.cucumber</groupId>
+                                            <artifactId>cucumber-java</artifactId>
+                                            <version>7.18.0</version>
+                                            <scope>test</scope>
+                                        </dependency>
+                                        <dependency>
+                                            <groupId>io.cucumber</groupId>
+                                            <artifactId>cucumber-jvm-deps</artifactId>
+                                            <version>1.0.6</version>
+                                        </dependency>
+                                    </dependencies>
+                                </project>
+                                """,
+                        """
+                                <project>
+                                    <groupId>com.example</groupId>
+                                    <artifactId>app</artifactId>
+                                    <version>1.0.0</version>
+                                    <dependencies>
+                                        <dependency>
+                                            <groupId>io.cucumber</groupId>
+                                            <artifactId>cucumber-java</artifactId>
+                                            <version>7.18.0</version>
+                                            <scope>test</scope>
+                                        </dependency>
+                                    </dependencies>
+                                </project>
+                                """
+                )
         );
     }
 
     @Test
     void mavenExistingManagedTargetKeepsItsVersion() {
         rewriteRun(
-          pomXml(
-            """
-              <project>
-                  <groupId>com.example</groupId>
-                  <artifactId>app</artifactId>
-                  <version>1.0.0</version>
-                  <dependencyManagement>
-                      <dependencies>
-                          <dependency>
-                              <groupId>io.cucumber</groupId>
-                              <artifactId>cucumber-java</artifactId>
-                              <version>7.18.0</version>
-                          </dependency>
-                          <dependency>
-                              <groupId>io.cucumber</groupId>
-                              <artifactId>cucumber-jvm-deps</artifactId>
-                              <version>1.0.6</version>
-                          </dependency>
-                      </dependencies>
-                  </dependencyManagement>
-                  <dependencies>
-                      <dependency>
-                          <groupId>io.cucumber</groupId>
-                          <artifactId>cucumber-java</artifactId>
-                          <scope>test</scope>
-                      </dependency>
-                      <dependency>
-                          <groupId>io.cucumber</groupId>
-                          <artifactId>cucumber-jvm-deps</artifactId>
-                          <scope>test</scope>
-                      </dependency>
-                  </dependencies>
-              </project>
-              """,
-            """
-              <project>
-                  <groupId>com.example</groupId>
-                  <artifactId>app</artifactId>
-                  <version>1.0.0</version>
-                  <dependencyManagement>
-                      <dependencies>
-                          <dependency>
-                              <groupId>io.cucumber</groupId>
-                              <artifactId>cucumber-java</artifactId>
-                              <version>7.18.0</version>
-                          </dependency>
-                      </dependencies>
-                  </dependencyManagement>
-                  <dependencies>
-                      <dependency>
-                          <groupId>io.cucumber</groupId>
-                          <artifactId>cucumber-java</artifactId>
-                          <scope>test</scope>
-                      </dependency>
-                  </dependencies>
-              </project>
-              """
-          )
+                pomXml(
+                        """
+                                <project>
+                                    <groupId>com.example</groupId>
+                                    <artifactId>app</artifactId>
+                                    <version>1.0.0</version>
+                                    <dependencyManagement>
+                                        <dependencies>
+                                            <dependency>
+                                                <groupId>io.cucumber</groupId>
+                                                <artifactId>cucumber-java</artifactId>
+                                                <version>7.18.0</version>
+                                            </dependency>
+                                            <dependency>
+                                                <groupId>io.cucumber</groupId>
+                                                <artifactId>cucumber-jvm-deps</artifactId>
+                                                <version>1.0.6</version>
+                                            </dependency>
+                                        </dependencies>
+                                    </dependencyManagement>
+                                    <dependencies>
+                                        <dependency>
+                                            <groupId>io.cucumber</groupId>
+                                            <artifactId>cucumber-java</artifactId>
+                                            <scope>test</scope>
+                                        </dependency>
+                                        <dependency>
+                                            <groupId>io.cucumber</groupId>
+                                            <artifactId>cucumber-jvm-deps</artifactId>
+                                            <scope>test</scope>
+                                        </dependency>
+                                    </dependencies>
+                                </project>
+                                """,
+                        """
+                                <project>
+                                    <groupId>com.example</groupId>
+                                    <artifactId>app</artifactId>
+                                    <version>1.0.0</version>
+                                    <dependencyManagement>
+                                        <dependencies>
+                                            <dependency>
+                                                <groupId>io.cucumber</groupId>
+                                                <artifactId>cucumber-java</artifactId>
+                                                <version>7.18.0</version>
+                                            </dependency>
+                                        </dependencies>
+                                    </dependencyManagement>
+                                    <dependencies>
+                                        <dependency>
+                                            <groupId>io.cucumber</groupId>
+                                            <artifactId>cucumber-java</artifactId>
+                                            <scope>test</scope>
+                                        </dependency>
+                                    </dependencies>
+                                </project>
+                                """
+                )
         );
     }
 
     @Test
     void mavenExistingManagedTargetInParentKeepsItsVersion() {
         rewriteRun(
-          pomXml(
-            """
-              <project>
-                  <groupId>com.example</groupId>
-                  <artifactId>parent</artifactId>
-                  <version>1.0.0</version>
-                  <packaging>pom</packaging>
-                  <dependencyManagement>
-                      <dependencies>
-                          <dependency>
-                              <groupId>io.cucumber</groupId>
-                              <artifactId>cucumber-java</artifactId>
-                              <version>7.18.0</version>
-                          </dependency>
-                          <dependency>
-                              <groupId>io.cucumber</groupId>
-                              <artifactId>cucumber-jvm-deps</artifactId>
-                              <version>1.0.6</version>
-                          </dependency>
-                      </dependencies>
-                  </dependencyManagement>
-              </project>
-              """,
-            """
-              <project>
-                  <groupId>com.example</groupId>
-                  <artifactId>parent</artifactId>
-                  <version>1.0.0</version>
-                  <packaging>pom</packaging>
-                  <dependencyManagement>
-                      <dependencies>
-                          <dependency>
-                              <groupId>io.cucumber</groupId>
-                              <artifactId>cucumber-java</artifactId>
-                              <version>7.18.0</version>
-                          </dependency>
-                      </dependencies>
-                  </dependencyManagement>
-              </project>
-              """
-          )
+                pomXml(
+                        """
+                                <project>
+                                    <groupId>com.example</groupId>
+                                    <artifactId>parent</artifactId>
+                                    <version>1.0.0</version>
+                                    <packaging>pom</packaging>
+                                    <dependencyManagement>
+                                        <dependencies>
+                                            <dependency>
+                                                <groupId>io.cucumber</groupId>
+                                                <artifactId>cucumber-java</artifactId>
+                                                <version>7.18.0</version>
+                                            </dependency>
+                                            <dependency>
+                                                <groupId>io.cucumber</groupId>
+                                                <artifactId>cucumber-jvm-deps</artifactId>
+                                                <version>1.0.6</version>
+                                            </dependency>
+                                        </dependencies>
+                                    </dependencyManagement>
+                                </project>
+                                """,
+                        """
+                                <project>
+                                    <groupId>com.example</groupId>
+                                    <artifactId>parent</artifactId>
+                                    <version>1.0.0</version>
+                                    <packaging>pom</packaging>
+                                    <dependencyManagement>
+                                        <dependencies>
+                                            <dependency>
+                                                <groupId>io.cucumber</groupId>
+                                                <artifactId>cucumber-java</artifactId>
+                                                <version>7.18.0</version>
+                                            </dependency>
+                                        </dependencies>
+                                    </dependencyManagement>
+                                </project>
+                                """
+                )
         );
     }
 
     @Test
     void unrelatedDependencies() {
         rewriteRun(
-          pomXml(
-            """
-              <project>
-                  <groupId>com.example</groupId>
-                  <artifactId>app</artifactId>
-                  <version>1.0.0</version>
-                  <dependencies>
-                      <dependency>
-                          <groupId>io.cucumber</groupId>
-                          <artifactId>cucumber-core</artifactId>
-                          <version>7.34.3</version>
-                      </dependency>
-                      <dependency>
-                          <groupId>io.cucumber</groupId>
-                          <artifactId>cucumber-java</artifactId>
-                          <version>7.34.3</version>
-                      </dependency>
-                  </dependencies>
-              </project>
-              """
-          )
+                pomXml(
+                        """
+                                <project>
+                                    <groupId>com.example</groupId>
+                                    <artifactId>app</artifactId>
+                                    <version>1.0.0</version>
+                                    <dependencies>
+                                        <dependency>
+                                            <groupId>io.cucumber</groupId>
+                                            <artifactId>cucumber-core</artifactId>
+                                            <version>7.34.3</version>
+                                        </dependency>
+                                        <dependency>
+                                            <groupId>io.cucumber</groupId>
+                                            <artifactId>cucumber-java</artifactId>
+                                            <version>7.34.3</version>
+                                        </dependency>
+                                    </dependencies>
+                                </project>
+                                """
+                )
         );
     }
 
     @Test
     void gradleGroovy() {
         rewriteRun(
-          spec -> spec.beforeRecipe(withToolingApi()),
-          buildGradle(
-            """
-              plugins {
-                  id 'java'
-              }
+                spec -> spec.beforeRecipe(withToolingApi()),
+                buildGradle(
+                        """
+                                plugins {
+                                    id 'java'
+                                }
 
-              repositories {
-                  mavenCentral()
-              }
+                                repositories {
+                                    mavenCentral()
+                                }
 
-              dependencies {
-                  testImplementation 'io.cucumber:cucumber-jvm-deps:1.0.6'
-              }
-              """,
-            spec -> spec.after(actual -> """
-              plugins {
-                  id 'java'
-              }
+                                dependencies {
+                                    testImplementation 'io.cucumber:cucumber-jvm-deps:1.0.6'
+                                }
+                                """,
+                        spec -> spec.after(actual -> """
+                                plugins {
+                                    id 'java'
+                                }
 
-              repositories {
-                  mavenCentral()
-              }
+                                repositories {
+                                    mavenCentral()
+                                }
 
-              dependencies {
-                  testImplementation 'io.cucumber:cucumber-java:%s'
-              }
-              """.formatted(cucumberJavaVersion(actual)))
-          )
+                                dependencies {
+                                    testImplementation 'io.cucumber:cucumber-java:%s'
+                                }
+                                """.formatted(cucumberJavaVersion(actual)))
+                )
         );
     }
 
     @Test
     void gradleExistingTarget() {
         rewriteRun(
-          spec -> spec.beforeRecipe(withToolingApi()),
-          buildGradle(
-            """
-              plugins {
-                  id 'java'
-              }
+                spec -> spec.beforeRecipe(withToolingApi()),
+                buildGradle(
+                        """
+                                plugins {
+                                    id 'java'
+                                }
 
-              repositories {
-                  mavenCentral()
-              }
+                                repositories {
+                                    mavenCentral()
+                                }
 
-              dependencies {
-                  testImplementation 'io.cucumber:cucumber-java:7.18.0'
-                  testImplementation 'io.cucumber:cucumber-jvm-deps:1.0.6'
-              }
-              """,
-            """
-              plugins {
-                  id 'java'
-              }
+                                dependencies {
+                                    testImplementation 'io.cucumber:cucumber-java:7.18.0'
+                                    testImplementation 'io.cucumber:cucumber-jvm-deps:1.0.6'
+                                }
+                                """,
+                        """
+                                plugins {
+                                    id 'java'
+                                }
 
-              repositories {
-                  mavenCentral()
-              }
+                                repositories {
+                                    mavenCentral()
+                                }
 
-              dependencies {
-                  testImplementation 'io.cucumber:cucumber-java:7.18.0'
-              }
-              """
-          )
+                                dependencies {
+                                    testImplementation 'io.cucumber:cucumber-java:7.18.0'
+                                }
+                                """
+                )
         );
     }
 
     @Test
     void gradleKotlin() {
         rewriteRun(
-          spec -> spec.beforeRecipe(withToolingApi()),
-          buildGradleKts(
-            """
-              plugins {
-                  java
-              }
+                spec -> spec.beforeRecipe(withToolingApi()),
+                buildGradleKts(
+                        """
+                                plugins {
+                                    java
+                                }
 
-              repositories {
-                  mavenCentral()
-              }
+                                repositories {
+                                    mavenCentral()
+                                }
 
-              dependencies {
-                  testImplementation("io.cucumber:cucumber-jvm-deps:1.0.6")
-              }
-              """,
-            spec -> spec.after(actual -> """
-              plugins {
-                  java
-              }
+                                dependencies {
+                                    testImplementation("io.cucumber:cucumber-jvm-deps:1.0.6")
+                                }
+                                """,
+                        spec -> spec.after(actual -> """
+                                plugins {
+                                    java
+                                }
 
-              repositories {
-                  mavenCentral()
-              }
+                                repositories {
+                                    mavenCentral()
+                                }
 
-              dependencies {
-                  testImplementation("io.cucumber:cucumber-java:%s")
-              }
-              """.formatted(cucumberJavaVersion(actual)))
-          )
+                                dependencies {
+                                    testImplementation("io.cucumber:cucumber-java:%s")
+                                }
+                                """.formatted(cucumberJavaVersion(actual)))
+                )
         );
     }
 
     @Test
     void infoCukesAlone() {
         rewriteRun(
-          pomXml(
-            """
-              <project>
-                  <groupId>com.example</groupId>
-                  <artifactId>app</artifactId>
-                  <version>1.0.0</version>
-                  <dependencies>
-                      <dependency>
-                          <groupId>info.cukes</groupId>
-                          <artifactId>cucumber-jvm-deps</artifactId>
-                          <version>1.0.5</version>
-                          <scope>provided</scope>
-                      </dependency>
-                  </dependencies>
-              </project>
-              """,
-            spec -> spec.after(actual -> """
-              <project>
-                  <groupId>com.example</groupId>
-                  <artifactId>app</artifactId>
-                  <version>1.0.0</version>
-                  <dependencies>
-                      <dependency>
-                          <groupId>io.cucumber</groupId>
-                          <artifactId>cucumber-java</artifactId>
-                          <version>%s</version>
-                          <scope>provided</scope>
-                      </dependency>
-                  </dependencies>
-              </project>
-              """.formatted(cucumberJavaVersion(actual)))
-          )
+                pomXml(
+                        """
+                                <project>
+                                    <groupId>com.example</groupId>
+                                    <artifactId>app</artifactId>
+                                    <version>1.0.0</version>
+                                    <dependencies>
+                                        <dependency>
+                                            <groupId>info.cukes</groupId>
+                                            <artifactId>cucumber-jvm-deps</artifactId>
+                                            <version>1.0.5</version>
+                                            <scope>provided</scope>
+                                        </dependency>
+                                    </dependencies>
+                                </project>
+                                """,
+                        spec -> spec.after(actual -> """
+                                <project>
+                                    <groupId>com.example</groupId>
+                                    <artifactId>app</artifactId>
+                                    <version>1.0.0</version>
+                                    <dependencies>
+                                        <dependency>
+                                            <groupId>io.cucumber</groupId>
+                                            <artifactId>cucumber-java</artifactId>
+                                            <version>%s</version>
+                                            <scope>provided</scope>
+                                        </dependency>
+                                    </dependencies>
+                                </project>
+                                """.formatted(cucumberJavaVersion(actual)))
+                )
         );
     }
 
     @Test
     void infoCukesNextToCucumberJava() {
         rewriteRun(
-          pomXml(
-            """
-              <project>
-                  <groupId>com.example</groupId>
-                  <artifactId>app</artifactId>
-                  <version>1.0.0</version>
-                  <dependencies>
-                      <dependency>
-                          <groupId>io.cucumber</groupId>
-                          <artifactId>cucumber-java</artifactId>
-                          <version>2.3.1</version>
-                          <scope>test</scope>
-                      </dependency>
-                      <dependency>
-                          <groupId>info.cukes</groupId>
-                          <artifactId>cucumber-jvm-deps</artifactId>
-                          <version>1.0.5</version>
-                          <scope>provided</scope>
-                      </dependency>
-                  </dependencies>
-              </project>
-              """,
-            """
-              <project>
-                  <groupId>com.example</groupId>
-                  <artifactId>app</artifactId>
-                  <version>1.0.0</version>
-                  <dependencies>
-                      <dependency>
-                          <groupId>io.cucumber</groupId>
-                          <artifactId>cucumber-java</artifactId>
-                          <version>2.3.1</version>
-                          <scope>test</scope>
-                      </dependency>
-                  </dependencies>
-              </project>
-              """
-          )
+                pomXml(
+                        """
+                                <project>
+                                    <groupId>com.example</groupId>
+                                    <artifactId>app</artifactId>
+                                    <version>1.0.0</version>
+                                    <dependencies>
+                                        <dependency>
+                                            <groupId>io.cucumber</groupId>
+                                            <artifactId>cucumber-java</artifactId>
+                                            <version>2.3.1</version>
+                                            <scope>test</scope>
+                                        </dependency>
+                                        <dependency>
+                                            <groupId>info.cukes</groupId>
+                                            <artifactId>cucumber-jvm-deps</artifactId>
+                                            <version>1.0.5</version>
+                                            <scope>provided</scope>
+                                        </dependency>
+                                    </dependencies>
+                                </project>
+                                """,
+                        """
+                                <project>
+                                    <groupId>com.example</groupId>
+                                    <artifactId>app</artifactId>
+                                    <version>1.0.0</version>
+                                    <dependencies>
+                                        <dependency>
+                                            <groupId>io.cucumber</groupId>
+                                            <artifactId>cucumber-java</artifactId>
+                                            <version>2.3.1</version>
+                                            <scope>test</scope>
+                                        </dependency>
+                                    </dependencies>
+                                </project>
+                                """
+                )
         );
     }
 
     @Test
     void infoCukesNextToLegacyCucumber() {
         rewriteRun(
-          pomXml(
-            """
-              <project>
-                  <groupId>com.example</groupId>
-                  <artifactId>app</artifactId>
-                  <version>1.0.0</version>
-                  <dependencies>
-                      <dependency>
-                          <groupId>info.cukes</groupId>
-                          <artifactId>cucumber-java</artifactId>
-                          <version>1.2.5</version>
-                          <scope>test</scope>
-                      </dependency>
-                      <dependency>
-                          <groupId>info.cukes</groupId>
-                          <artifactId>cucumber-jvm-deps</artifactId>
-                          <version>1.0.5</version>
-                          <scope>test</scope>
-                      </dependency>
-                  </dependencies>
-              </project>
-              """,
-            """
-              <project>
-                  <groupId>com.example</groupId>
-                  <artifactId>app</artifactId>
-                  <version>1.0.0</version>
-                  <dependencies>
-                      <dependency>
-                          <groupId>info.cukes</groupId>
-                          <artifactId>cucumber-java</artifactId>
-                          <version>1.2.5</version>
-                          <scope>test</scope>
-                      </dependency>
-                  </dependencies>
-              </project>
-              """
-          )
+                pomXml(
+                        """
+                                <project>
+                                    <groupId>com.example</groupId>
+                                    <artifactId>app</artifactId>
+                                    <version>1.0.0</version>
+                                    <dependencies>
+                                        <dependency>
+                                            <groupId>info.cukes</groupId>
+                                            <artifactId>cucumber-java</artifactId>
+                                            <version>1.2.5</version>
+                                            <scope>test</scope>
+                                        </dependency>
+                                        <dependency>
+                                            <groupId>info.cukes</groupId>
+                                            <artifactId>cucumber-jvm-deps</artifactId>
+                                            <version>1.0.5</version>
+                                            <scope>test</scope>
+                                        </dependency>
+                                    </dependencies>
+                                </project>
+                                """,
+                        """
+                                <project>
+                                    <groupId>com.example</groupId>
+                                    <artifactId>app</artifactId>
+                                    <version>1.0.0</version>
+                                    <dependencies>
+                                        <dependency>
+                                            <groupId>info.cukes</groupId>
+                                            <artifactId>cucumber-java</artifactId>
+                                            <version>1.2.5</version>
+                                            <scope>test</scope>
+                                        </dependency>
+                                    </dependencies>
+                                </project>
+                                """
+                )
         );
     }
 
     @Test
     void infoCukesVersionFromPropertyNextToLegacyCucumber() {
         rewriteRun(
-          pomXml(
-            """
-              <project>
-                  <groupId>com.example</groupId>
-                  <artifactId>app</artifactId>
-                  <version>1.0.0</version>
-                  <properties>
-                      <cucumber.version>1.2.2</cucumber.version>
-                      <cucumber-jvm-deps>1.0.3</cucumber-jvm-deps>
-                  </properties>
-                  <dependencies>
-                      <dependency>
-                          <groupId>info.cukes</groupId>
-                          <artifactId>cucumber-jvm-deps</artifactId>
-                          <scope>test</scope>
-                          <version>${cucumber-jvm-deps}</version>
-                      </dependency>
-                      <dependency>
-                          <groupId>info.cukes</groupId>
-                          <artifactId>cucumber-picocontainer</artifactId>
-                          <version>${cucumber.version}</version>
-                          <scope>test</scope>
-                      </dependency>
-                  </dependencies>
-              </project>
-              """,
-            """
-              <project>
-                  <groupId>com.example</groupId>
-                  <artifactId>app</artifactId>
-                  <version>1.0.0</version>
-                  <properties>
-                      <cucumber.version>1.2.2</cucumber.version>
-                      <cucumber-jvm-deps>1.0.3</cucumber-jvm-deps>
-                  </properties>
-                  <dependencies>
-                      <dependency>
-                          <groupId>info.cukes</groupId>
-                          <artifactId>cucumber-picocontainer</artifactId>
-                          <version>${cucumber.version}</version>
-                          <scope>test</scope>
-                      </dependency>
-                  </dependencies>
-              </project>
-              """
-          )
+                pomXml(
+                        """
+                                <project>
+                                    <groupId>com.example</groupId>
+                                    <artifactId>app</artifactId>
+                                    <version>1.0.0</version>
+                                    <properties>
+                                        <cucumber.version>1.2.2</cucumber.version>
+                                        <cucumber-jvm-deps>1.0.3</cucumber-jvm-deps>
+                                    </properties>
+                                    <dependencies>
+                                        <dependency>
+                                            <groupId>info.cukes</groupId>
+                                            <artifactId>cucumber-jvm-deps</artifactId>
+                                            <scope>test</scope>
+                                            <version>${cucumber-jvm-deps}</version>
+                                        </dependency>
+                                        <dependency>
+                                            <groupId>info.cukes</groupId>
+                                            <artifactId>cucumber-picocontainer</artifactId>
+                                            <version>${cucumber.version}</version>
+                                            <scope>test</scope>
+                                        </dependency>
+                                    </dependencies>
+                                </project>
+                                """,
+                        """
+                                <project>
+                                    <groupId>com.example</groupId>
+                                    <artifactId>app</artifactId>
+                                    <version>1.0.0</version>
+                                    <properties>
+                                        <cucumber.version>1.2.2</cucumber.version>
+                                        <cucumber-jvm-deps>1.0.3</cucumber-jvm-deps>
+                                    </properties>
+                                    <dependencies>
+                                        <dependency>
+                                            <groupId>info.cukes</groupId>
+                                            <artifactId>cucumber-picocontainer</artifactId>
+                                            <version>${cucumber.version}</version>
+                                            <scope>test</scope>
+                                        </dependency>
+                                    </dependencies>
+                                </project>
+                                """
+                )
         );
     }
 
     @Test
     void infoCukesDependencyManagement() {
         rewriteRun(
-          pomXml(
-            """
-              <project>
-                  <groupId>com.example</groupId>
-                  <artifactId>parent</artifactId>
-                  <version>1.0.0</version>
-                  <packaging>pom</packaging>
-                  <dependencyManagement>
-                      <dependencies>
-                          <dependency>
-                              <groupId>io.cucumber</groupId>
-                              <artifactId>cucumber-java</artifactId>
-                              <version>7.18.0</version>
-                          </dependency>
-                          <dependency>
-                              <groupId>info.cukes</groupId>
-                              <artifactId>cucumber-jvm-deps</artifactId>
-                              <version>1.0.5</version>
-                          </dependency>
-                      </dependencies>
-                  </dependencyManagement>
-              </project>
-              """,
-            """
-              <project>
-                  <groupId>com.example</groupId>
-                  <artifactId>parent</artifactId>
-                  <version>1.0.0</version>
-                  <packaging>pom</packaging>
-                  <dependencyManagement>
-                      <dependencies>
-                          <dependency>
-                              <groupId>io.cucumber</groupId>
-                              <artifactId>cucumber-java</artifactId>
-                              <version>7.18.0</version>
-                          </dependency>
-                      </dependencies>
-                  </dependencyManagement>
-              </project>
-              """
-          )
+                pomXml(
+                        """
+                                <project>
+                                    <groupId>com.example</groupId>
+                                    <artifactId>parent</artifactId>
+                                    <version>1.0.0</version>
+                                    <packaging>pom</packaging>
+                                    <dependencyManagement>
+                                        <dependencies>
+                                            <dependency>
+                                                <groupId>io.cucumber</groupId>
+                                                <artifactId>cucumber-java</artifactId>
+                                                <version>7.18.0</version>
+                                            </dependency>
+                                            <dependency>
+                                                <groupId>info.cukes</groupId>
+                                                <artifactId>cucumber-jvm-deps</artifactId>
+                                                <version>1.0.5</version>
+                                            </dependency>
+                                        </dependencies>
+                                    </dependencyManagement>
+                                </project>
+                                """,
+                        """
+                                <project>
+                                    <groupId>com.example</groupId>
+                                    <artifactId>parent</artifactId>
+                                    <version>1.0.0</version>
+                                    <packaging>pom</packaging>
+                                    <dependencyManagement>
+                                        <dependencies>
+                                            <dependency>
+                                                <groupId>io.cucumber</groupId>
+                                                <artifactId>cucumber-java</artifactId>
+                                                <version>7.18.0</version>
+                                            </dependency>
+                                        </dependencies>
+                                    </dependencyManagement>
+                                </project>
+                                """
+                )
         );
     }
 
     @Test
     void infoCukesDependencyManagementNextToManagedLegacyCucumber() {
         rewriteRun(
-          pomXml(
-            """
-              <project>
-                  <groupId>com.example</groupId>
-                  <artifactId>parent</artifactId>
-                  <version>1.0.0</version>
-                  <packaging>pom</packaging>
-                  <dependencyManagement>
-                      <dependencies>
-                          <dependency>
-                              <groupId>info.cukes</groupId>
-                              <artifactId>cucumber-java</artifactId>
-                              <version>1.2.5</version>
-                          </dependency>
-                          <dependency>
-                              <groupId>info.cukes</groupId>
-                              <artifactId>cucumber-jvm-deps</artifactId>
-                              <version>1.0.5</version>
-                          </dependency>
-                      </dependencies>
-                  </dependencyManagement>
-              </project>
-              """,
-            """
-              <project>
-                  <groupId>com.example</groupId>
-                  <artifactId>parent</artifactId>
-                  <version>1.0.0</version>
-                  <packaging>pom</packaging>
-                  <dependencyManagement>
-                      <dependencies>
-                          <dependency>
-                              <groupId>info.cukes</groupId>
-                              <artifactId>cucumber-java</artifactId>
-                              <version>1.2.5</version>
-                          </dependency>
-                      </dependencies>
-                  </dependencyManagement>
-              </project>
-              """
-          )
+                pomXml(
+                        """
+                                <project>
+                                    <groupId>com.example</groupId>
+                                    <artifactId>parent</artifactId>
+                                    <version>1.0.0</version>
+                                    <packaging>pom</packaging>
+                                    <dependencyManagement>
+                                        <dependencies>
+                                            <dependency>
+                                                <groupId>info.cukes</groupId>
+                                                <artifactId>cucumber-java</artifactId>
+                                                <version>1.2.5</version>
+                                            </dependency>
+                                            <dependency>
+                                                <groupId>info.cukes</groupId>
+                                                <artifactId>cucumber-jvm-deps</artifactId>
+                                                <version>1.0.5</version>
+                                            </dependency>
+                                        </dependencies>
+                                    </dependencyManagement>
+                                </project>
+                                """,
+                        """
+                                <project>
+                                    <groupId>com.example</groupId>
+                                    <artifactId>parent</artifactId>
+                                    <version>1.0.0</version>
+                                    <packaging>pom</packaging>
+                                    <dependencyManagement>
+                                        <dependencies>
+                                            <dependency>
+                                                <groupId>info.cukes</groupId>
+                                                <artifactId>cucumber-java</artifactId>
+                                                <version>1.2.5</version>
+                                            </dependency>
+                                        </dependencies>
+                                    </dependencyManagement>
+                                </project>
+                                """
+                )
         );
     }
 
     @Test
     void gradleInfoCukesAlone() {
         rewriteRun(
-          spec -> spec.beforeRecipe(withToolingApi()),
-          buildGradle(
-            """
-              plugins {
-                  id 'java'
-              }
-              repositories {
-                  mavenCentral()
-              }
-              dependencies {
-                  testImplementation 'info.cukes:cucumber-jvm-deps:1.0.5'
-              }
-              """,
-            spec -> spec.after(actual -> """
-              plugins {
-                  id 'java'
-              }
-              repositories {
-                  mavenCentral()
-              }
-              dependencies {
-                  testImplementation 'io.cucumber:cucumber-java:%s'
-              }
-              """.formatted(cucumberJavaVersion(actual)))
-          )
+                spec -> spec.beforeRecipe(withToolingApi()),
+                buildGradle(
+                        """
+                                plugins {
+                                    id 'java'
+                                }
+                                repositories {
+                                    mavenCentral()
+                                }
+                                dependencies {
+                                    testImplementation 'info.cukes:cucumber-jvm-deps:1.0.5'
+                                }
+                                """,
+                        spec -> spec.after(actual -> """
+                                plugins {
+                                    id 'java'
+                                }
+                                repositories {
+                                    mavenCentral()
+                                }
+                                dependencies {
+                                    testImplementation 'io.cucumber:cucumber-java:%s'
+                                }
+                                """.formatted(cucumberJavaVersion(actual)))
+                )
         );
     }
 
     @Test
     void gradleInfoCukesNextToLegacyCucumber() {
         rewriteRun(
-          spec -> spec.beforeRecipe(withToolingApi()),
-          buildGradle(
-            """
-              plugins {
-                  id 'java'
-              }
-              repositories {
-                  mavenCentral()
-              }
-              dependencies {
-                  testImplementation 'info.cukes:cucumber-java:1.2.5'
-                  testImplementation 'info.cukes:cucumber-jvm-deps:1.0.5'
-              }
-              """,
-            """
-              plugins {
-                  id 'java'
-              }
-              repositories {
-                  mavenCentral()
-              }
-              dependencies {
-                  testImplementation 'info.cukes:cucumber-java:1.2.5'
-              }
-              """
-          )
+                spec -> spec.beforeRecipe(withToolingApi()),
+                buildGradle(
+                        """
+                                plugins {
+                                    id 'java'
+                                }
+                                repositories {
+                                    mavenCentral()
+                                }
+                                dependencies {
+                                    testImplementation 'info.cukes:cucumber-java:1.2.5'
+                                    testImplementation 'info.cukes:cucumber-jvm-deps:1.0.5'
+                                }
+                                """,
+                        """
+                                plugins {
+                                    id 'java'
+                                }
+                                repositories {
+                                    mavenCentral()
+                                }
+                                dependencies {
+                                    testImplementation 'info.cukes:cucumber-java:1.2.5'
+                                }
+                                """
+                )
         );
     }
 

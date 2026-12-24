@@ -135,8 +135,8 @@ public class CucumberJava8StepDefinitionToCucumberJava extends Recipe {
      * leave where it is for a manual migration
      */
     private static @Nullable StepDefinitionArguments stepDefinitionArguments(J.MethodInvocation methodInvocation,
-                                                                             String packageName,
-                                                                             List<String> replacementImports) {
+            String packageName,
+            List<String> replacementImports) {
         List<Expression> arguments = methodInvocation.getArguments();
         if (arguments.size() < 2 || !(arguments.get(0) instanceof J.Literal)) {
             return null;
@@ -188,7 +188,7 @@ public class CucumberJava8StepDefinitionToCucumberJava extends Recipe {
     }
 
     private static String typedParameters(List<JavaType.Class> parameterTypes, List<String> parameterNames,
-                                          String packageName, List<String> replacementImports) {
+            String packageName, List<String> replacementImports) {
         StringBuilder parameters = new StringBuilder();
         for (int i = 0; i < parameterTypes.size(); i++) {
             JavaType.Class parameterType = parameterTypes.get(i);
