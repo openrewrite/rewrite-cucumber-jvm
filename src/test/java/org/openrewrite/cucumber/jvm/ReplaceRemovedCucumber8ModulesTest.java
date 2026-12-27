@@ -223,7 +223,7 @@ class ReplaceRemovedCucumber8ModulesTest implements RewriteTest {
                   <artifactId>app</artifactId>
                   <version>1.0.0</version>
                   <dependencies>
-                      <!--~~(io.cucumber:cucumber-deltaspike:7.34.3)~~>--><dependency>
+                      <!--~~(`io.cucumber:cucumber-deltaspike:7.34.3`)~~>--><dependency>
                           <groupId>io.cucumber</groupId>
                           <artifactId>cucumber-deltaspike</artifactId>
                           <version>7.34.3</version>
